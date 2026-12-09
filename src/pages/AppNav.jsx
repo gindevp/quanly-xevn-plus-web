@@ -1,64 +1,11 @@
 // Menu chính — chuyển từ AppNav.dc.html (Claude Design)
 // Logic màn giữ nguyên trong class Component (renderVals trả về dữ liệu cho template bên dưới).
 import React, { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { logout } from '../api/authApi.js';
 import { getAuthUser } from '../api/authStorage.js';
-import { DCLogic, useDC, $L, $B, $T, $A, $R, $css, $noop } from '../dc/runtime.js';
+import { DCLogic, useDC, $L, $B, $T, $A, $R, $css } from '../dc/runtime.js';
 import styles from './AppNav.css?raw';
-
-/** Pointer drag-to-scroll for the mobile nav task strip. */
-function useDragScroll(ref) {
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return undefined;
-    let active = false;
-    let moved = false;
-    let startX = 0;
-    let startLeft = 0;
-    let pointerId = null;
-
-    const onPointerDown = (e) => {
-      if (e.pointerType === 'touch') return; // native touch pan
-      active = true;
-      moved = false;
-      pointerId = e.pointerId;
-      startX = e.clientX;
-      startLeft = el.scrollLeft;
-      el.classList.add('is-dragging');
-      try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
-    };
-    const onPointerMove = (e) => {
-      if (!active || e.pointerId !== pointerId) return;
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) > 3) moved = true;
-      el.scrollLeft = startLeft - dx;
-      if (moved) e.preventDefault();
-    };
-    const end = (e) => {
-      if (!active || (e && e.pointerId !== pointerId)) return;
-      active = false;
-      el.classList.remove('is-dragging');
-      try { if (pointerId != null) el.releasePointerCapture(pointerId); } catch { /* ignore */ }
-      pointerId = null;
-      if (moved) {
-        // swallow the click that would fire after a drag
-        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); el.removeEventListener('click', swallow, true); };
-        el.addEventListener('click', swallow, true);
-      }
-    };
-
-    el.addEventListener('pointerdown', onPointerDown);
-    el.addEventListener('pointermove', onPointerMove);
-    el.addEventListener('pointerup', end);
-    el.addEventListener('pointercancel', end);
-    return () => {
-      el.removeEventListener('pointerdown', onPointerDown);
-      el.removeEventListener('pointermove', onPointerMove);
-      el.removeEventListener('pointerup', end);
-      el.removeEventListener('pointercancel', end);
-    };
-  }, [ref]);
-}
 
 const NAV = [
   ['Quản lý vận hành', 'Vận hành', 'directions_bus', [['table_view','Bảng điều chuyến','Main.dc.html'],['send','Lệnh điều xe','LenhDieuXe.dc.html']]],
@@ -70,13 +17,29 @@ const NAV = [
   ['Khách hàng', 'Khách hàng', 'support_agent', [['reviews','Đánh giá khách hàng','DanhGiaKhachHang.dc.html'],['currency_exchange','Hợp đồng huỷ hoàn tiền','HopDongHuyHoanTien.dc.html']], 'DanhGiaKhachHang.dc.html'],
   ['Thiết lập hệ thống', 'Thiết lập', 'settings', [['edit_calendar','Thiết lập bảng điều chuyến','ThietLapBangDieuChuyen.dc.html'],['alt_route','Thiết lập tuyến & lộ trình','ThietLapTuyen.dc.html'],['schedule','Thiết lập giờ vàng','ThietLapGioVang.dc.html'],['pin_drop','Thiết lập điểm đón trả','ThietLapDiem.dc.html']]],
 ];
+
+function useIsMobile(max = 760) {
+  const [mobile, setMobile] = React.useState(() => typeof window !== 'undefined' && window.innerWidth <= max);
+  useEffect(() => {
+    const on = () => setMobile(window.innerWidth <= max);
+    window.addEventListener('resize', on);
+    return () => window.removeEventListener('resize', on);
+  }, [max]);
+  return mobile;
+}
+
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { open: null }; this.timer = null; }
   componentDidMount() {
-    this.onDown = (e) => { if (this.state.open === 'acct' && !(e.target.closest && e.target.closest('.nav-acct'))) this.setState({ open: null }); };
-    document.addEventListener('mousedown', this.onDown);
+    this.onDown = (e) => {
+      if (this.state.open == null) return;
+      const t = e.target;
+      if (t.closest && (t.closest('.nav-fly') || t.closest('.nav-group') || t.closest('.nav-acct') || t.closest('.nav-head'))) return;
+      this.setState({ open: null });
+    };
+    document.addEventListener('pointerdown', this.onDown);
   }
-  componentWillUnmount() { clearTimeout(this.timer); document.removeEventListener('mousedown', this.onDown); }
+  componentWillUnmount() { clearTimeout(this.timer); document.removeEventListener('pointerdown', this.onDown); }
   renderVals() {
     const active = this.props.active ?? 'Bảng điều chuyến', open = this.state.open;
     const cancel = () => { clearTimeout(this.timer); this.timer = null; };
@@ -95,7 +58,7 @@ class Component extends DCLogic {
           cls: 'nav-head' + (has ? ' on' : '') + (isOpen ? ' open' : ''),
           iconCls: 'ms' + (has ? ' fill' : ''),
           enter: () => { if (!items.length) { if (this.state.open !== null) closeAll(); return; } if (window.innerWidth > 760) { cancel(); if (this.state.open !== i) this.setState({ open: i }); } },
-          open: () => { if (!items.length) return; cancel(); if (this.state.open !== i) this.setState({ open: i }); },
+          open: () => { if (!items.length) return; cancel(); this.setState({ open: open === i ? null : i }); },
           blur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeSoon(); },
           key: (e) => { if (e.key === 'Escape') closeAll(); },
           items: items.map(([ic, label, href]) => ({
@@ -111,10 +74,37 @@ class Component extends DCLogic {
 
 const DEFAULTS = {"active": "Bảng điều chuyến"};
 
+function NavFly({ g, onClose }) {
+  return (
+    <div className="nav-fly" role="menu" aria-label={g?.cap}>
+      {" "}
+      <div className="nav-fly-title">
+        {$T(g?.cap)}
+      </div>
+      {" "}
+      {$L(g?.items).map((l, i_l) => (
+        <React.Fragment key={i_l}>
+          {" "}
+          <a className={$A(l?.cls)} href={$A($R(l?.href))} aria-current={l?.current} role="menuitem" onClick={onClose}>
+            <span className={$A(l?.iconCls)} aria-hidden="true">
+              {$T(l?.icon)}
+            </span>
+            <span>
+              {$T(l?.label)}
+            </span>
+          </a>
+          {" "}
+        </React.Fragment>
+      ))}
+      {" "}
+    </div>
+  );
+}
+
 export default function AppNav(props) {
   const v = useDC(Component, { ...DEFAULTS, ...props });
   const scrollRef = useRef(null);
-  useDragScroll(scrollRef);
+  const mobile = useIsMobile(760);
   const user = getAuthUser();
   const displayName = user?.username || 'admin';
   const initials = (displayName.slice(0, 2) || 'AD').toUpperCase();
@@ -123,6 +113,10 @@ export default function AppNav(props) {
     e.stopPropagation();
     logout();
   }
+  function onNavScroll() {
+    if (v.hasOpen) v.closeAll();
+  }
+  const openFly = $L(v.nav).find((g) => g?.isOpen);
   return (
     <>
       <style>{styles}</style>
@@ -148,16 +142,16 @@ export default function AppNav(props) {
           </>
         )}
         {" "}
-        <div className="nav-scroll" ref={scrollRef}>
+        <div className="nav-scroll" ref={scrollRef} onScroll={onNavScroll}>
           {" "}
           {$L(v.nav).map((g, i_g) => (
             <React.Fragment key={i_g}>
               {" "}
-              <div className="nav-group" onMouseEnter={g?.enter} onMouseLeave={v.leave} onFocus={g?.open} onBlur={g?.blur} onKeyDown={g?.key}>
+              <div className="nav-group" onMouseEnter={g?.enter} onMouseLeave={v.leave} onBlur={g?.blur} onKeyDown={g?.key}>
                 {" "}
                 {$B(g?.isLink) && (
                   <>
-                    <a className={$A(g?.cls)} href={$A($R(g?.href))} aria-label={g?.cap} aria-expanded={g?.isOpen} aria-current={g?.current} title={$A(g?.cap)} style={$css("text-decoration: none;")}>
+                    <a className={$A(g?.cls)} href={$A($R(g?.href))} aria-label={g?.cap} aria-expanded={g?.isOpen} aria-current={g?.current} title={$A(g?.cap)} style={$css("text-decoration: none;")} onClick={v.closeAll}>
                       <span className="nav-pill" aria-hidden="true">
                         <span className={$A(g?.iconCls)}>
                           {$T(g?.icon)}
@@ -172,7 +166,7 @@ export default function AppNav(props) {
                 {" "}
                 {$B(g?.isMenu) && (
                   <>
-                    <button className={$A(g?.cls)} aria-haspopup="true" aria-expanded={g?.isOpen} aria-label={g?.cap} onClick={g?.open}>
+                    <button type="button" className={$A(g?.cls)} aria-haspopup="true" aria-expanded={g?.isOpen} aria-label={g?.cap} onClick={g?.open}>
                       <span className="nav-pill" aria-hidden="true">
                         <span className={$A(g?.iconCls)}>
                           {$T(g?.icon)}
@@ -185,33 +179,9 @@ export default function AppNav(props) {
                   </>
                 )}
                 {" "}
-                {$B(g?.isOpen) && (
-                  <>
-                    {" "}
-                    <div className="nav-fly">
-                      {" "}
-                      <div className="nav-fly-title">
-                        {$T(g?.cap)}
-                      </div>
-                      {" "}
-                      {$L(g?.items).map((l, i_l) => (
-                        <React.Fragment key={i_l}>
-                          {" "}
-                          <a className={$A(l?.cls)} href={$A($R(l?.href))} aria-current={l?.current}>
-                            <span className={$A(l?.iconCls)} aria-hidden="true">
-                              {$T(l?.icon)}
-                            </span>
-                            <span>
-                              {$T(l?.label)}
-                            </span>
-                          </a>
-                          {" "}
-                        </React.Fragment>
-                      ))}
-                      {" "}
-                    </div>
-                    {" "}
-                  </>
+                {/* Desktop: fly stays in group for absolute rail positioning */}
+                {!mobile && $B(g?.isOpen) && (
+                  <NavFly g={g} onClose={v.closeAll} />
                 )}
                 {" "}
               </div>
@@ -232,7 +202,7 @@ export default function AppNav(props) {
             </span>
           </button>
           {" "}
-          <button className={$A(v.acctCls)} aria-haspopup="menu" aria-expanded={v.acctOpen} aria-label={`Tài khoản ${displayName}`} onClick={v.acctToggle}>
+          <button type="button" className={$A(v.acctCls)} aria-haspopup="menu" aria-expanded={v.acctOpen} aria-label={`Tài khoản ${displayName}`} onClick={v.acctToggle}>
             <span className="acct-av" aria-hidden="true">
               {initials}
             </span>
@@ -277,6 +247,11 @@ export default function AppNav(props) {
         </div>
         {" "}
       </nav>
+      {" "}
+      {/* Mobile: portal fly to body so scroll/overflow cannot trap taps */}
+      {mobile && openFly
+        ? createPortal(<NavFly g={openFly} onClose={v.closeAll} />, document.body)
+        : null}
       {" "}
     </>
   );
