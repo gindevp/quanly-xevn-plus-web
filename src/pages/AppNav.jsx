@@ -1,10 +1,64 @@
 // Menu chính — chuyển từ AppNav.dc.html (Claude Design)
 // Logic màn giữ nguyên trong class Component (renderVals trả về dữ liệu cho template bên dưới).
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { logout } from '../api/authApi.js';
 import { getAuthUser } from '../api/authStorage.js';
 import { DCLogic, useDC, $L, $B, $T, $A, $R, $css, $noop } from '../dc/runtime.js';
 import styles from './AppNav.css?raw';
+
+/** Pointer drag-to-scroll for the mobile nav task strip. */
+function useDragScroll(ref) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    let active = false;
+    let moved = false;
+    let startX = 0;
+    let startLeft = 0;
+    let pointerId = null;
+
+    const onPointerDown = (e) => {
+      if (e.pointerType === 'touch') return; // native touch pan
+      active = true;
+      moved = false;
+      pointerId = e.pointerId;
+      startX = e.clientX;
+      startLeft = el.scrollLeft;
+      el.classList.add('is-dragging');
+      try { el.setPointerCapture(e.pointerId); } catch { /* ignore */ }
+    };
+    const onPointerMove = (e) => {
+      if (!active || e.pointerId !== pointerId) return;
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) > 3) moved = true;
+      el.scrollLeft = startLeft - dx;
+      if (moved) e.preventDefault();
+    };
+    const end = (e) => {
+      if (!active || (e && e.pointerId !== pointerId)) return;
+      active = false;
+      el.classList.remove('is-dragging');
+      try { if (pointerId != null) el.releasePointerCapture(pointerId); } catch { /* ignore */ }
+      pointerId = null;
+      if (moved) {
+        // swallow the click that would fire after a drag
+        const swallow = (ev) => { ev.preventDefault(); ev.stopPropagation(); el.removeEventListener('click', swallow, true); };
+        el.addEventListener('click', swallow, true);
+      }
+    };
+
+    el.addEventListener('pointerdown', onPointerDown);
+    el.addEventListener('pointermove', onPointerMove);
+    el.addEventListener('pointerup', end);
+    el.addEventListener('pointercancel', end);
+    return () => {
+      el.removeEventListener('pointerdown', onPointerDown);
+      el.removeEventListener('pointermove', onPointerMove);
+      el.removeEventListener('pointerup', end);
+      el.removeEventListener('pointercancel', end);
+    };
+  }, [ref]);
+}
 
 const NAV = [
   ['Quản lý vận hành', 'Vận hành', 'directions_bus', [['table_view','Bảng điều chuyến','Main.dc.html'],['send','Lệnh điều xe','LenhDieuXe.dc.html']]],
@@ -59,6 +113,8 @@ const DEFAULTS = {"active": "Bảng điều chuyến"};
 
 export default function AppNav(props) {
   const v = useDC(Component, { ...DEFAULTS, ...props });
+  const scrollRef = useRef(null);
+  useDragScroll(scrollRef);
   const user = getAuthUser();
   const displayName = user?.username || 'admin';
   const initials = (displayName.slice(0, 2) || 'AD').toUpperCase();
@@ -92,7 +148,7 @@ export default function AppNav(props) {
           </>
         )}
         {" "}
-        <div className="nav-scroll">
+        <div className="nav-scroll" ref={scrollRef}>
           {" "}
           {$L(v.nav).map((g, i_g) => (
             <React.Fragment key={i_g}>
