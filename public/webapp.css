@@ -196,7 +196,223 @@
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
-    mask-image: linear-gradient(90deg, #000 92%, transparent);
+    touch-action: pan-x;
+    max-width: 100%;
+    mask-image: linear-gradient(90deg, #000 88%, transparent);
+  }
+
+  /* Shared page chrome */
+  .shell main > .card,
+  .shell main .card {
+    border-radius: 16px;
+    max-width: 100%;
+  }
+
+  .fbar {
+    gap: 8px !important;
+  }
+
+  .fsearch {
+    flex: 1 1 100% !important;
+    max-width: none !important;
+    height: 40px !important;
+    border-radius: 12px !important;
+  }
+
+  .fchip {
+    height: 36px !important;
+    border-radius: 10px !important;
+  }
+
+  .fmore {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .ftabs {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+
+  .ftabs button {
+    flex: none;
+  }
+
+  .m-pager {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  /* Tables: keep readable via horizontal drag */
+  .m-table {
+    font-size: 12px !important;
+  }
+
+  .m-table th,
+  .m-table td {
+    padding: 8px 8px !important;
+  }
+
+  /* Dialogs / overlays */
+  .scrim {
+    padding: 12px !important;
+    align-items: flex-end !important;
+  }
+
+  .dlg {
+    max-width: 100% !important;
+    max-height: calc(100dvh - 24px) !important;
+    padding: 16px !important;
+    border-radius: 20px 20px 12px 12px !important;
+    overflow-y: auto;
+  }
+
+  .dlg.big,
+  .dlg.arr {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: calc(100dvh - 16px) !important;
+  }
+
+  .g2,
+  .g3,
+  .g4,
+  .gnote {
+    grid-template-columns: 1fr !important;
+  }
+
+  .pick {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  /* Split panes → stack */
+  .nq,
+  .bd,
+  .tl,
+  .tc {
+    display: flex !important;
+    flex-direction: column !important;
+    height: auto !important;
+    min-height: 0 !important;
+    gap: 10px !important;
+  }
+
+  .nq > .card,
+  .bd > .card,
+  .tl > .card,
+  .tc > .card {
+    min-height: 0;
+  }
+
+  .nq .roles,
+  .tl .lst,
+  .bd .lst {
+    max-height: 220px;
+  }
+
+  .cols2 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .ck,
+  .arr-main {
+    grid-template-columns: 1fr !important;
+  }
+
+  .mm-r,
+  .mm-r.c3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  /* Reports / KPI dashboards */
+  .nc {
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: auto !important;
+    height: auto !important;
+    gap: 10px !important;
+  }
+
+  .ncard,
+  .ncard.e {
+    grid-column: auto !important;
+  }
+
+  .kpis,
+  .kq,
+  .kp,
+  .sum,
+  .sgrid,
+  .grid2,
+  .grid3,
+  .r2,
+  .r3,
+  .xg,
+  .row2,
+  .bwrap,
+  .share,
+  .fleet,
+  .gauge,
+  .dist {
+    grid-template-columns: 1fr !important;
+  }
+
+  .kpis,
+  .kq,
+  .kp,
+  .sum {
+    gap: 8px !important;
+  }
+
+  .tabs {
+    overflow-x: auto;
+    flex-wrap: nowrap !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    padding-bottom: 2px;
+  }
+
+  .tabs button {
+    flex: none;
+  }
+
+  /* DatHopDong seat / arrange */
+  .arr-cols {
+    grid-auto-columns: minmax(240px, 85vw) !important;
+  }
+
+  .prow-h,
+  .prow {
+    grid-template-columns: 24px minmax(0, 1fr) 72px 32px !important;
+  }
+
+  /* Page headers with action clusters */
+  .shell main > header {
+    align-items: flex-start !important;
+    gap: 10px !important;
+  }
+
+  .shell main > header > div:last-child {
+    width: 100%;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .shell main > header .m-btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+  }
+
+  /* Safe page overflow */
+  .shell,
+  .shell main {
+    max-width: 100vw;
+    overflow-x: clip;
   }
 }
 
