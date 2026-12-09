@@ -1,0 +1,188 @@
+/* Mobile / webapp visual polish — keeps desktop rail intact */
+
+@media (max-width: 760px) {
+  .theme-light.shell {
+    background: linear-gradient(180deg, #e9edf5 0%, var(--surface-container) 28%) !important;
+  }
+
+  /* App top bar */
+  .side.rail {
+    gap: 2px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px 10px;
+    box-shadow: 0 8px 24px rgba(23, 49, 102, 0.22);
+    border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  }
+
+  .side .brand {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgb(255 255 255 / 0.12);
+    margin-right: 2px;
+  }
+
+  .side .brand img {
+    content: url(logo-xe-mark.png);
+    width: 26px !important;
+    height: 26px !important;
+    max-height: 26px !important;
+    object-fit: contain;
+  }
+
+  .side .create-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    margin: 0 2px 0 0;
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
+
+  .side .create-btn .ms {
+    font-size: 22px;
+    color: inherit;
+  }
+
+  .side .nav-group {
+    width: 58px;
+  }
+
+  .side .nav-head {
+    gap: 3px;
+    padding: 2px 0;
+  }
+
+  .side .nav-pill {
+    width: 44px;
+    height: 32px;
+    border-radius: 9999px;
+  }
+
+  .side .nav-pill .ms {
+    font-size: 20px;
+    color: inherit;
+  }
+
+  .side .nav-short {
+    font-size: 10px;
+    line-height: 12px;
+    letter-spacing: 0.01em;
+    max-width: 58px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .side .nav-head.on {
+    color: #fff;
+  }
+
+  .side .nav-head.on .nav-pill {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  }
+
+  .side .nav-head.on .nav-pill .ms {
+    color: var(--primary) !important;
+  }
+
+  .side .nav-head:not(.on) .nav-pill .ms {
+    color: rgb(255 255 255 / 0.92);
+  }
+
+  .side .acct-av {
+    width: 34px;
+    height: 34px;
+    font-size: 12px;
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.25);
+  }
+
+  /* Page body */
+  .shell > main,
+  .shell main {
+    padding: 12px 12px calc(18px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 10px !important;
+  }
+
+  .page-title {
+    font-size: 18px !important;
+    line-height: 24px !important;
+    letter-spacing: -0.02em;
+  }
+
+  /* Dispatch top filters */
+  .topbar {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .topbar .page-title {
+    flex: 1 0 100%;
+    margin: 0 0 2px !important;
+  }
+
+  .topbar .prov-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .topbar .pill {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    justify-content: flex-start;
+    height: 40px !important;
+    padding: 0 12px !important;
+    border-radius: 12px !important;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    font-size: 13px !important;
+  }
+
+  .topbar .prov-wrap .pill {
+    width: 100%;
+  }
+
+  .topbar .pill .ms {
+    font-size: 18px;
+    color: var(--primary);
+  }
+
+  .topbar > span[style*="flex"] {
+    display: none !important;
+  }
+
+  /* Board card */
+  .board,
+  .card.board,
+  .dc-board {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(23, 49, 102, 0.08);
+  }
+
+  .scroll-x {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    mask-image: linear-gradient(90deg, #000 92%, transparent);
+  }
+}
+
+/* Login webapp polish */
+@media (max-width: 760px) {
+  .login-brand {
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, 0.16), transparent 55%),
+      linear-gradient(165deg, #1a4a93 0%, #1b4f9c 42%, #12366c 100%);
+  }
+
+  .login-card {
+    border: 1px solid rgb(255 255 255 / 0.55);
+  }
+
+  .login-submit {
+    box-shadow: 0 10px 22px rgba(27, 79, 156, 0.28);
+  }
+}

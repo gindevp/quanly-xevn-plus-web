@@ -65,7 +65,7 @@
 /* Rail nền xanh thương hiệu */
 .side{background:var(--primary)}
 .side .brand{display:flex;align-items:center;justify-content:center;width:48px;height:32px}
-.side .brand img{content:url(logo-xe-mark.png);width:44px;height:auto;max-height:32px}
+.side .brand img{content:url(logo-xe-mark.png);width:28px;height:28px;max-height:28px;object-fit:contain}
 .side .create-btn{background:rgb(255 255 255 / .16);color:#fff}
 .side .create-btn:hover{background:rgb(255 255 255 / .24)}
 .side .create-btn:focus-visible,.nav-head:focus-visible .nav-pill,.brand:focus-visible{outline-color:var(--inverse-primary)}
