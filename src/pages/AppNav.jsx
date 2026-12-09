@@ -92,76 +92,89 @@ export default function AppNav(props) {
           </>
         )}
         {" "}
-        {$L(v.nav).map((g, i_g) => (
-          <React.Fragment key={i_g}>
-            {" "}
-            <div className="nav-group" onMouseEnter={g?.enter} onMouseLeave={v.leave} onFocus={g?.open} onBlur={g?.blur} onKeyDown={g?.key}>
+        <div className="nav-scroll">
+          {" "}
+          {$L(v.nav).map((g, i_g) => (
+            <React.Fragment key={i_g}>
               {" "}
-              {$B(g?.isLink) && (
-                <>
-                  <a className={$A(g?.cls)} href={$A($R(g?.href))} aria-label={g?.cap} aria-expanded={g?.isOpen} aria-current={g?.current} title={$A(g?.cap)} style={$css("text-decoration: none;")}>
-                    <span className="nav-pill" aria-hidden="true">
-                      <span className={$A(g?.iconCls)}>
-                        {$T(g?.icon)}
+              <div className="nav-group" onMouseEnter={g?.enter} onMouseLeave={v.leave} onFocus={g?.open} onBlur={g?.blur} onKeyDown={g?.key}>
+                {" "}
+                {$B(g?.isLink) && (
+                  <>
+                    <a className={$A(g?.cls)} href={$A($R(g?.href))} aria-label={g?.cap} aria-expanded={g?.isOpen} aria-current={g?.current} title={$A(g?.cap)} style={$css("text-decoration: none;")}>
+                      <span className="nav-pill" aria-hidden="true">
+                        <span className={$A(g?.iconCls)}>
+                          {$T(g?.icon)}
+                        </span>
                       </span>
-                    </span>
-                    <span className="nav-short">
-                      {$T(g?.short)}
-                    </span>
-                  </a>
-                </>
-              )}
-              {" "}
-              {$B(g?.isMenu) && (
-                <>
-                  <button className={$A(g?.cls)} aria-haspopup="true" aria-expanded={g?.isOpen} aria-label={g?.cap} onClick={g?.open}>
-                    <span className="nav-pill" aria-hidden="true">
-                      <span className={$A(g?.iconCls)}>
-                        {$T(g?.icon)}
+                      <span className="nav-short">
+                        {$T(g?.short)}
                       </span>
-                    </span>
-                    <span className="nav-short">
-                      {$T(g?.short)}
-                    </span>
-                  </button>
-                </>
-              )}
-              {" "}
-              {$B(g?.isOpen) && (
-                <>
-                  {" "}
-                  <div className="nav-fly">
+                    </a>
+                  </>
+                )}
+                {" "}
+                {$B(g?.isMenu) && (
+                  <>
+                    <button className={$A(g?.cls)} aria-haspopup="true" aria-expanded={g?.isOpen} aria-label={g?.cap} onClick={g?.open}>
+                      <span className="nav-pill" aria-hidden="true">
+                        <span className={$A(g?.iconCls)}>
+                          {$T(g?.icon)}
+                        </span>
+                      </span>
+                      <span className="nav-short">
+                        {$T(g?.short)}
+                      </span>
+                    </button>
+                  </>
+                )}
+                {" "}
+                {$B(g?.isOpen) && (
+                  <>
                     {" "}
-                    <div className="nav-fly-title">
-                      {$T(g?.cap)}
+                    <div className="nav-fly">
+                      {" "}
+                      <div className="nav-fly-title">
+                        {$T(g?.cap)}
+                      </div>
+                      {" "}
+                      {$L(g?.items).map((l, i_l) => (
+                        <React.Fragment key={i_l}>
+                          {" "}
+                          <a className={$A(l?.cls)} href={$A($R(l?.href))} aria-current={l?.current}>
+                            <span className={$A(l?.iconCls)} aria-hidden="true">
+                              {$T(l?.icon)}
+                            </span>
+                            <span>
+                              {$T(l?.label)}
+                            </span>
+                          </a>
+                          {" "}
+                        </React.Fragment>
+                      ))}
+                      {" "}
                     </div>
                     {" "}
-                    {$L(g?.items).map((l, i_l) => (
-                      <React.Fragment key={i_l}>
-                        {" "}
-                        <a className={$A(l?.cls)} href={$A($R(l?.href))} aria-current={l?.current}>
-                          <span className={$A(l?.iconCls)} aria-hidden="true">
-                            {$T(l?.icon)}
-                          </span>
-                          <span>
-                            {$T(l?.label)}
-                          </span>
-                        </a>
-                        {" "}
-                      </React.Fragment>
-                    ))}
-                    {" "}
-                  </div>
-                  {" "}
-                </>
-              )}
+                  </>
+                )}
+                {" "}
+              </div>
               {" "}
-            </div>
-            {" "}
-          </React.Fragment>
-        ))}
+            </React.Fragment>
+          ))}
+          {" "}
+        </div>
         {" "}
         <div className="nav-acct" onKeyDown={v.acctKey}>
+          {" "}
+          <button type="button" className="nav-logout" aria-label="Đăng xuất" title="Đăng xuất" onClick={onLogout}>
+            <span className="ms" aria-hidden="true">
+              logout
+            </span>
+            <span className="nav-logout-label">
+              Đăng xuất
+            </span>
+          </button>
           {" "}
           <button className={$A(v.acctCls)} aria-haspopup="menu" aria-expanded={v.acctOpen} aria-label={`Tài khoản ${displayName}`} onClick={v.acctToggle}>
             <span className="acct-av" aria-hidden="true">

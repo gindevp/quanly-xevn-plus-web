@@ -204,6 +204,9 @@ export default function AuthGate({ children }) {
 
         <section className="login-panel">
           <div className="login-card">
+            <div className="login-card-brand">
+              <img src="logo-xe-ngang.png" alt="X.E Vietnam" />
+            </div>
             <h1>Đăng nhập</h1>
             <p className="login-card-hint">Dùng tài khoản do quản trị hệ thống cấp.</p>
 
