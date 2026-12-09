@@ -49,13 +49,15 @@
 .login-logo {
   display: inline-flex;
   align-items: center;
+  line-height: 0;
 }
 
 .login-logo img {
-  height: 44px;
+  height: 40px;
   width: auto;
   display: block;
   object-fit: contain;
+  object-position: left center;
 }
 
 .login-headline {
@@ -80,33 +82,37 @@
   margin: 36px 0 0;
   padding: 0;
   display: grid;
-  gap: 14px;
+  gap: 16px;
 }
 
 .login-features li {
-  display: grid;
-  grid-template-columns: 40px 1fr;
-  gap: 12px;
-  align-items: start;
+  display: flex;
+  align-items: center;
+  gap: 14px;
   font-size: 14px;
-  line-height: 1.45;
+  line-height: 1.4;
   color: rgba(255, 255, 255, 0.92);
 }
 
 .login-feature-icon {
+  flex: none;
   width: 40px;
   height: 40px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.14);
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
 }
 
-.login-feature-icon .ms {
-  font-family: "Material Symbols Outlined";
-  font-size: 22px;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-  color: #fff;
+.login-feature-icon svg {
+  display: block;
+}
+
+.login-feature-text {
+  display: block;
+  padding-top: 1px;
 }
 
 .login-brand-foot {
@@ -164,11 +170,11 @@
 .login-input {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   border: 1px solid var(--xe-line);
   border-radius: 10px;
   background: #fff;
-  padding: 0 12px;
+  padding: 0 12px 0 14px;
   min-height: 48px;
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -178,11 +184,21 @@
   box-shadow: 0 0 0 3px rgba(27, 79, 156, 0.15);
 }
 
-.login-input .ms {
-  font-family: "Material Symbols Outlined";
-  font-size: 20px;
+.login-input-icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   color: #9ca3af;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  line-height: 0;
+}
+
+.login-input-icon svg,
+.login-eye svg,
+.login-submit svg {
+  display: block;
 }
 
 .login-input input {
@@ -192,9 +208,11 @@
   background: transparent;
   font: inherit;
   font-size: 15px;
+  line-height: 1.2;
   color: var(--xe-ink);
   min-width: 0;
-  padding: 12px 0;
+  height: 48px;
+  padding: 0;
 }
 
 .login-input input::placeholder {
@@ -202,13 +220,17 @@
 }
 
 .login-eye {
+  flex: none;
   border: 0;
   background: transparent;
-  padding: 4px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
   cursor: pointer;
   color: #9ca3af;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .login-eye:hover {
@@ -231,6 +253,7 @@
   color: #fff;
   font-size: 15px;
   font-weight: 600;
+  line-height: 1;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -248,10 +271,10 @@
   cursor: wait;
 }
 
-.login-submit .ms {
-  font-family: "Material Symbols Outlined";
-  font-size: 20px;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+.login-submit span {
+  display: inline-block;
+  line-height: 1;
+  padding-top: 1px;
 }
 
 @media (max-width: 900px) {

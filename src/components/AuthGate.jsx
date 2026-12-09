@@ -3,10 +3,142 @@ import { login } from '../api/authApi.js';
 import { isAuthenticated } from '../api/authStorage.js';
 import './AuthGate.css';
 
+function Icon({ name }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    xmlns: 'http://www.w3.org/2000/svg',
+    'aria-hidden': true,
+    focusable: 'false',
+  };
+  switch (name) {
+    case 'grid':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case 'seat':
+      return (
+        <svg {...common}>
+          <path
+            d="M7 4.5a3 3 0 0 1 6 0V9H7V4.5Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M5.5 14.5V11a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v3.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M4.5 19.5h13a1.5 1.5 0 0 0 1.5-1.5v-2H5v2a1.5 1.5 0 0 0 1.5 1.5Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'chart':
+      return (
+        <svg {...common}>
+          <path d="M4 19h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path
+            d="M6.5 15.5 10 11l3 3 4.5-6.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path d="M16 8h2.5V10.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    case 'user':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="8" r="3.25" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M5.5 18.5c.8-3 3-4.75 6.5-4.75s5.7 1.75 6.5 4.75"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'lock':
+      return (
+        <svg {...common}>
+          <rect x="5.5" y="10.5" width="13" height="9" rx="2" stroke="currentColor" strokeWidth="1.8" />
+          <path
+            d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+        </svg>
+      );
+    case 'eye':
+      return (
+        <svg {...common}>
+          <path
+            d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <circle cx="12" cy="12" r="2.5" stroke="currentColor" strokeWidth="1.8" />
+        </svg>
+      );
+    case 'eyeOff':
+      return (
+        <svg {...common}>
+          <path d="M4 4.5 19.5 20" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path
+            d="M9.2 9.4A3.2 3.2 0 0 0 12 15.2c.7 0 1.3-.2 1.9-.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          />
+          <path
+            d="M6.2 6.8C4 8.3 2.5 12 2.5 12s3.5 6 9.5 6c2.1 0 3.9-.6 5.4-1.5"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11.2 6.1C11.5 6 11.7 6 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-1.7 2.3"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case 'login':
+      return (
+        <svg {...common}>
+          <path d="M10 7V5.5A1.5 1.5 0 0 1 11.5 4h7A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 10 18.5V17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M4 12h10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          <path d="M11 8.5 14.5 12 11 15.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+    default:
+      return null;
+  }
+}
+
 const FEATURES = [
-  { icon: 'grid_view', text: 'Bảng điều chuyển theo tuyến, lộ và khung giờ' },
-  { icon: 'airline_seat_recline_normal', text: 'Đặt vé theo sơ đồ ghế từng xe' },
-  { icon: 'monitoring', text: 'Báo cáo doanh thu, lượt chạy, hiệu suất đội xe' },
+  { icon: 'grid', text: 'Bảng điều chuyển theo tuyến, lộ và khung giờ' },
+  { icon: 'seat', text: 'Đặt vé theo sơ đồ ghế từng xe' },
+  { icon: 'chart', text: 'Báo cáo doanh thu, lượt chạy, hiệu suất đội xe' },
 ];
 
 export default function AuthGate({ children }) {
@@ -49,9 +181,9 @@ export default function AuthGate({ children }) {
               {FEATURES.map((f) => (
                 <li key={f.icon}>
                   <span className="login-feature-icon" aria-hidden="true">
-                    <span className="ms">{f.icon}</span>
+                    <Icon name={f.icon} />
                   </span>
-                  <span>{f.text}</span>
+                  <span className="login-feature-text">{f.text}</span>
                 </li>
               ))}
             </ul>
@@ -69,8 +201,8 @@ export default function AuthGate({ children }) {
               <label className="login-field">
                 <span>Tên đăng nhập</span>
                 <div className="login-input">
-                  <span className="ms" aria-hidden="true">
-                    person
+                  <span className="login-input-icon" aria-hidden="true">
+                    <Icon name="user" />
                   </span>
                   <input
                     value={username}
@@ -85,8 +217,8 @@ export default function AuthGate({ children }) {
               <label className="login-field">
                 <span>Mật khẩu</span>
                 <div className="login-input">
-                  <span className="ms" aria-hidden="true">
-                    lock
+                  <span className="login-input-icon" aria-hidden="true">
+                    <Icon name="lock" />
                   </span>
                   <input
                     type={showPass ? 'text' : 'password'}
@@ -102,7 +234,7 @@ export default function AuthGate({ children }) {
                     aria-label={showPass ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'}
                     onClick={() => setShowPass((v) => !v)}
                   >
-                    <span className="ms">{showPass ? 'visibility_off' : 'visibility'}</span>
+                    <Icon name={showPass ? 'eyeOff' : 'eye'} />
                   </button>
                 </div>
               </label>
@@ -110,10 +242,8 @@ export default function AuthGate({ children }) {
               {error ? <div className="login-error">{error}</div> : null}
 
               <button className="login-submit" type="submit" disabled={busy}>
-                <span className="ms" aria-hidden="true">
-                  login
-                </span>
-                {busy ? 'Đang đăng nhập…' : 'Đăng nhập'}
+                <Icon name="login" />
+                <span>{busy ? 'Đang đăng nhập…' : 'Đăng nhập'}</span>
               </button>
             </form>
           </div>
