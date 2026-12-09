@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Hợp đồng huỷ hoàn tiền</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.pt-table td{white-space:nowrap}
+.pt-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.pt-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.pt-table .c{text-align:center}
+.pt-table .act{width:56px;text-align:center}
+.pt-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.ct-table td{white-space:nowrap}
+.ct-table .code{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.ct-table .sub2{display:block;font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ct-table .tm{font-variant-numeric:tabular-nums}
+.ct-table .plate{font-weight:600;letter-spacing:.02em;color:var(--on-surface)}
+.ct-table .none{color:var(--on-surface-variant);font-style:italic}
+.ct-table tr.done td:not(.keep){opacity:.55}
+.type{display:inline-flex;align-items:center;gap:4px;font-weight:500}
+.type .ms{font-size:18px;color:var(--on-surface-variant)}
+.paxbtn{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:var(--corner-full);background:var(--surface-container-lowest);color:var(--on-surface);font:600 13px/18px var(--font-plain);cursor:pointer;font-variant-numeric:tabular-nums}
+.paxbtn:hover{background:var(--surface-container-low)}
+.paxbtn .ms{font-size:16px;color:var(--on-surface-variant)}
+.assign{height:28px;padding:0 12px;border:0;border-radius:var(--corner-full);background:var(--secondary-container);color:var(--on-secondary-container);font:500 13px/18px var(--font-plain);cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.assign .ms{font-size:16px}
+.fdate{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain)}
+.fdate .ms{font-size:18px;color:var(--on-surface-variant)}
+.fdate input{border:0;outline:0;background:none;font:inherit;color:inherit}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.g2 .span2{grid-column:1/-1}
+.dlg .ro .box{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.errbox{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--corner-medium);background:var(--error-container);color:var(--on-error-container);font:400 13px/18px var(--font-plain)}
+.errbox .ms{font-size:18px}
+.plist{display:flex;flex-direction:column;max-height:360px;overflow-y:auto;border:1px solid var(--outline-variant);border-radius:var(--corner-medium)}
+.prow{display:grid;grid-template-columns:28px 1fr 1.4fr;gap:10px;padding:8px 12px;border-bottom:1px solid var(--surface-container-high);font:400 13px/18px var(--font-plain);color:var(--on-surface)}
+.prow:last-child{border-bottom:0}
+.prow .i{color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.prow b{font-weight:600}
+.prow .s{display:block;font-size:12px;color:var(--on-surface-variant)}
+
+.cb{width:18px;height:18px;margin:0;accent-color:var(--primary);cursor:pointer}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sm{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--corner-medium);background:var(--surface-container-lowest);border:1px solid var(--outline-variant)}
+.sm .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none}
+.sm .ic .ms{font-size:20px}
+.sm .ic.p{background:var(--primary-container);color:var(--on-primary-container)}
+.sm .ic.w{background:var(--warning-container);color:var(--on-warning-container)}
+.sm .ic.g{background:var(--success-container);color:var(--on-success-container)}
+.sm .ic.s{background:var(--secondary-container);color:var(--on-secondary-container)}
+.sm > div{display:flex;flex-direction:column;min-width:0}
+.sm > div > span{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.sm b{font:600 20px/26px var(--font-plain);color:var(--on-surface);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hh-table td{vertical-align:top}
+.hh-table .wr{white-space:normal;min-width:180px;max-width:220px}
+.hh-table .cx{white-space:normal;max-width:150px}
+.hh-table td,.hh-table th{padding-left:10px;padding-right:10px}
+.hh-table .pt{display:block}
+.hh-table .pt + .pt{margin-top:4px}
+.hh-table .pt em{font-style:normal;font-weight:600;color:var(--on-surface-variant);margin-right:4px}
+.hh-table .money{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bank{display:flex;align-items:flex-start;gap:6px}
+.bank > div{display:flex;flex-direction:column}
+.bank .bn{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.bank .ac{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bank .ow{font:500 12px/16px var(--font-plain);color:var(--on-surface)}
+.miss{display:inline-flex;align-items:center;gap:4px;color:var(--error);font:500 12px/16px var(--font-plain)}
+.miss .ms{font-size:16px}
+.src{display:inline-flex;height:22px;padding:0 8px;align-items:center;border-radius:var(--corner-extra-small);background:var(--surface-container-high);font:500 11px/14px var(--font-plain);color:var(--on-surface-variant);white-space:nowrap}
+.bulk{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:var(--corner-medium);background:var(--secondary-container);color:var(--on-secondary-container);font:500 13px/18px var(--font-plain)}
+.bulk .sp{flex:1}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.g2 .span2{grid-column:1/-1}
+.dlg .ro .box{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.info{display:flex;gap:8px;padding:10px 12px;border-radius:var(--corner-medium);background:var(--surface-container-low);font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.info .ms{font-size:18px}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Hợp đồng huỷ hoàn tiền" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <div><h1 class="page-title" style="margin: 0;">Hợp đồng huỷ hoàn tiền</h1><span style="font: 400 13px/18px var(--font-plain); color: var(--on-surface-variant);">Vé đã thanh toán bị huỷ, cần chuyển khoản hoàn tiền cho khách</span></div>
+  <div style="display: flex; gap: 8px; align-items: center;"><span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 6px 0 14px; border-radius: var(--corner-full); background: var(--surface-container-lowest); border: 1px solid var(--outline-variant); font: 400 13px/18px var(--font-plain); color: var(--on-surface-variant);"><span class="ms" aria-hidden="true" style="font-size: 18px;">policy</span>Huỷ trước giờ chạy <b style="color: var(--on-surface);">{{pol.h}} tiếng</b>: hoàn 100%, sau đó không hoàn<button class="icon-btn" title="Sửa chính sách" aria-label="Sửa thời gian được hoàn tiền" onClick="{{pol.edit}}"><span class="ms" aria-hidden="true">edit</span></button></span><button class="m-btn ghost" onClick="{{exportX}}"><span class="ms" aria-hidden="true">download</span>Xuất Excel</button><button class="m-btn filled" onClick="{{exportPayAll}}"><span class="ms" aria-hidden="true">account_balance</span>Xuất file chuyển tiền</button></div>
+</header>
+
+<div class="sum">
+  <div class="sm"><span class="ic p"><span class="ms" aria-hidden="true">event_busy</span></span><div><span>Hợp đồng huỷ có hoàn</span><b>{{s.n}}</b></div></div>
+  <div class="sm"><span class="ic s"><span class="ms" aria-hidden="true">payments</span></span><div><span>Tổng tiền cần hoàn</span><b>{{s.amt}}</b></div></div>
+  <div class="sm"><span class="ic w"><span class="ms" aria-hidden="true">pending_actions</span></span><div><span>Chưa xuất chuyển tiền</span><b>{{s.wait}}</b></div></div>
+  <div class="sm"><span class="ic g"><span class="ms" aria-hidden="true">task_alt</span></span><div><span>Đã xuất chuyển tiền</span><b>{{s.done}}</b></div></div>
+</div>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Danh sách hợp đồng huỷ hoàn tiền</h2>
+  <div class="fbar" role="search" aria-label="Lọc hợp đồng huỷ">
+    <label class="fsearch" style="min-width: 300px;"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Mã vé, SĐT, tên khách đi hoặc khách đặt" aria-label="Tìm hợp đồng" value="{{q}}" onInput="{{onQ}}"></label>
+    <label class="fdate" title="Thời gian huỷ"><span style="color: var(--on-surface-variant);">Huỷ</span><input type="date" value="{{dFrom}}" onInput="{{onFrom}}" onChange="{{onFrom}}" aria-label="Huỷ từ ngày"><span style="color: var(--on-surface-variant);">–</span><input type="date" value="{{dTo}}" min="{{dFrom}}" onInput="{{onTo}}" onChange="{{onTo}}" aria-label="Huỷ đến ngày"></label>
+    <label class="fdate"><span style="color: var(--on-surface-variant);">Ngày đi</span><input type="date" value="{{dGo}}" onInput="{{onGo}}" onChange="{{onGo}}" aria-label="Ngày đi"></label>
+    <div class="fwrap">
+      <button class="fchip {{f.st.cls}}" aria-haspopup="listbox" aria-expanded="{{f.st.open}}" onClick="{{f.st.toggle}}"><span class="k">Trạng thái xuất</span><sc-if value="{{f.st.on}}" hint-placeholder-val="{{false}}">: {{f.st.value}}<span class="fx" role="button" aria-label="Bỏ lọc Trạng thái xuất" onClick="{{f.st.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.st.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.st.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Trạng thái xuất">
+          <sc-for list="{{f.st.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div class="fwrap">
+      <button class="fchip {{f.src.cls}}" aria-haspopup="listbox" aria-expanded="{{f.src.open}}" onClick="{{f.src.toggle}}"><span class="k">Nguồn khách</span><sc-if value="{{f.src.on}}" hint-placeholder-val="{{false}}">: {{f.src.value}}<span class="fx" role="button" aria-label="Bỏ lọc Nguồn khách" onClick="{{f.src.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.src.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.src.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Nguồn khách">
+          <sc-for list="{{f.src.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{anyActive}}" hint-placeholder-val="{{false}}"><button class="m-btn text" onClick="{{clearAll}}" style="height: 32px;">Xoá lọc</button></sc-if>
+  </div>
+  <sc-if value="{{bulkOn}}" hint-placeholder-val="{{false}}"><div class="bulk"><span>Đã chọn {{selN}} hợp đồng · {{selAmt}}</span><button class="m-btn text" onClick="{{clearSel}}" style="height: 32px;">Bỏ chọn</button><span class="sp"></span><button class="m-btn filled" onClick="{{exportPaySel}}"><span class="ms" aria-hidden="true">account_balance</span>Xuất file chuyển tiền</button></div></sc-if>
+  <div class="scroll-x">
+    <table class="m-table hh-table">
+      <thead><tr><th style="width: 36px;"><input type="checkbox" class="cb" checked="{{allSel}}" onChange="{{toggleAll}}" aria-label="Chọn tất cả hợp đồng chưa xuất trên trang"></th><th>Vé · Lộ trình</th><th>Ngày đi</th><th>Điểm đón / trả</th><th>Khách đi</th><th class="r">Số tiền hoàn<span style="display: block; font-weight: 400;">= số khách đã CK</span></th><th>Tài khoản nhận hoàn</th><th>Huỷ lúc</th><th>Trạng thái</th></tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+          <tr>
+            <td><sc-if value="{{r.canSel}}" hint-placeholder-val="{{true}}"><input type="checkbox" class="cb" checked="{{r.checked}}" onChange="{{r.toggle}}" aria-label="Chọn vé {{r.code}}"></sc-if></td>
+            <td><span class="main">{{r.code}}</span><span class="sub">{{r.lot}}</span></td>
+            <td>{{r.goT}}<span class="sub">{{r.goD}}</span></td>
+            <td class="wr"><span class="pt"><em>Đón</em>{{r.pick}}</span><span class="pt"><em>Trả</em>{{r.drop}}</span></td>
+            <td><span class="main">{{r.name}}</span><span class="sub">{{r.phone}} · {{r.yob}}</span><span class="src" style="margin-top: 4px;">{{r.src}}</span></td>
+            <td class="r"><span class="money">{{r.amt}}</span><span class="sub">{{r.pay}}</span></td>
+            <td><sc-if value="{{r.hasBank}}" hint-placeholder-val="{{true}}"><div class="bank"><div><span class="bn">{{r.bank}}</span><span class="ac">{{r.acc}}</span><span class="ow">{{r.owner}}</span></div><sc-if value="{{r.canEdit}}" hint-placeholder-val="{{true}}"><button class="icon-btn" title="Sửa tài khoản" aria-label="Sửa tài khoản nhận hoàn vé {{r.code}}" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">edit</span></button></sc-if></div></sc-if><sc-if value="{{r.noBank}}" hint-placeholder-val="{{false}}"><button class="m-btn text" style="height: 30px; padding: 0 8px; color: var(--error);" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">add</span>Nhập tài khoản</button></sc-if></td>
+            <td class="cx">{{r.cxT}}<span class="sub">{{r.cxD}}</span><span class="sub">{{r.cxBy}}</span></td>
+            <td><span class="{{r.stCls}}">{{r.st}}</span><span class="sub">{{r.stSub}}</span></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="empty-row">Không có hợp đồng huỷ nào khớp bộ lọc.</div></sc-if>
+  <div class="m-pager">
+    <div class="left"><span>Hiển thị {{from}}–{{to}} trên {{total}} hợp đồng</span></div>
+    <div class="btns">
+      <button class="pg" disabled="{{prevDis}}" aria-label="Trang trước" onClick="{{prev}}"><span class="ms" aria-hidden="true">chevron_left</span></button>
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="2"><button class="pg {{p.cls}}" aria-current="{{p.cur}}" onClick="{{p.go}}">{{p.n}}</button></sc-for>
+      <button class="pg" disabled="{{nextDis}}" aria-label="Trang sau" onClick="{{next}}"><span class="ms" aria-hidden="true">chevron_right</span></button>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{e.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="dialog" aria-modal="true" aria-labelledby="bk-t" style="max-width: 520px;">
+      <div style="display: flex; align-items: flex-start; gap: 12px;"><div style="flex: 1;"><h2 id="bk-t" style="margin: 0;">Tài khoản nhận hoàn tiền</h2><span style="font: 400 13px/18px var(--font-plain); color: var(--on-surface-variant);">{{e.sub}}</span></div><button class="m-row-del" aria-label="Đóng" onClick="{{e.close}}"><span class="ms" aria-hidden="true">close</span></button></div>
+      <div class="g2">
+        <div class="span2"><div class="m-field dd"><label id="l-bank">Ngân hàng</label><button type="button" class="box {{e.bank.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.bank.open}}" aria-labelledby="l-bank" onClick="{{e.bank.toggle}}"><span class="v">{{e.bank.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.bank.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-bank"><sc-for list="{{e.bank.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div></div>
+        <div class="m-field {{e.accErr}}"><label for="bk-acc">Số tài khoản</label><div class="box"><input id="bk-acc" inputmode="numeric" value="{{e.acc}}" onInput="{{e.onAcc}}" placeholder="Nhập số tài khoản"></div></div>
+        <div class="m-field {{e.ownErr}}"><label for="bk-own">Chủ tài khoản</label><div class="box"><input id="bk-own" value="{{e.owner}}" onInput="{{e.onOwner}}" placeholder="VIET HOA KHONG DAU"></div></div>
+        <div class="m-field ro"><label>Số tiền hoàn</label><div class="box"><span>{{e.amt}}</span></div></div>
+        <div class="m-field ro"><label>Khách đi</label><div class="box"><span>{{e.name}}</span></div></div>
+        <sc-if value="{{e.errOn}}" hint-placeholder-val="{{false}}"><div class="info span2" style="background: var(--error-container); color: var(--on-error-container);"><span class="ms" aria-hidden="true">error</span>{{e.err}}</div></sc-if>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;"><button class="m-btn ghost" onClick="{{e.close}}">Huỷ</button><button class="m-btn filled" onClick="{{e.save}}"><span class="ms" aria-hidden="true">check</span>Lưu</button></div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{x.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="x-t" style="max-width: 480px;">
+      <h2 id="x-t">Xuất file chuyển tiền {{x.n}} hợp đồng?</h2>
+      <p style="margin: 0; color: var(--on-surface-variant); font: 400 14px/20px var(--font-plain);">Tổng <b style="color: var(--on-surface);">{{x.amt}}</b>. File Excel dùng để chuyển khoản hàng loạt qua ngân hàng. Các hợp đồng này sẽ chuyển sang trạng thái <b style="color: var(--on-surface);">Đã xuất</b>.</p>
+      <sc-if value="{{x.skipOn}}" hint-placeholder-val="{{false}}"><div class="info"><span class="ms" aria-hidden="true">info</span>{{x.skip}}</div></sc-if>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;"><button class="m-btn ghost" onClick="{{x.no}}">Huỷ</button><button class="m-btn filled" onClick="{{x.yes}}"><span class="ms" aria-hidden="true">download</span>Xuất file</button></div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{pd.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="dialog" aria-modal="true" aria-labelledby="pd-t" style="max-width: 440px;">
+      <h2 id="pd-t">Chính sách hoàn tiền khi huỷ vé</h2>
+      <div class="m-field {{pd.errCls}}"><label for="pd-h">Huỷ trước giờ xe chạy tối thiểu</label><div class="box"><input id="pd-h" inputmode="numeric" value="{{pd.val}}" onInput="{{pd.onVal}}" style="text-align: right;"><span style="color: var(--on-surface-variant);">tiếng</span></div><sc-if value="{{pd.errOn}}" hint-placeholder-val="{{false}}"><span class="sup">Nhập từ 1 đến 72 tiếng</span></sc-if></div>
+      <div class="info"><span class="ms" aria-hidden="true">info</span><span>Huỷ trước {{pd.val}} tiếng so với giờ xe chạy: hoàn 100% số tiền khách đã chuyển khoản. Huỷ trong vòng {{pd.val}} tiếng trước giờ chạy: không hoàn.</span></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;"><button class="m-btn ghost" onClick="{{pd.close}}">Huỷ</button><button class="m-btn filled" onClick="{{pd.save}}"><span class="ms" aria-hidden="true">check</span>Lưu</button></div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}</div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":900}}'>
+
+const BANKS = ['Vietcombank', 'MB Bank', 'Techcombank', 'BIDV', 'VietinBank', 'Agribank', 'ACB', 'VPBank', 'TPBank', 'Sacombank'];
+const SRCS = ['Tổng đài', 'Mobile app', 'Đại lý Hoàng Long', 'Đại lý An Phát'];
+// [code, lot, goDate, goTime, pick, drop, name, yob, phone, src, amt, pay, bank, acc, owner, cxDate, cxTime, cxBy, exported]
+const RAW = [
+  ['VE930412-01', 'Thái Bình → Hà Nội', '2026-12-03', '10:30', 'Trung chuyển TP Thái Bình', 'Sân bóng số 3 Tú Mỡ, Trung Hoà, HN', 'Hồ Ngọc Hạnh', 2003, '0355 349 605', 'Mobile app', 150000, 'CK', 'MB Bank', '0355349605', 'HO NGOC HANH', '2026-12-02', '09:39', 'Khách huỷ trên app', ''],
+  ['VE930433-02', 'Hà Nội → Ninh Bình', '2026-12-03', '11:00', '88 Trương Công Giai, P. Cầu Giấy, HN', 'Trung chuyển trong TP Ninh Bình', 'Phạm Thị Ngọc Anh', 2008, '0369 189 189', 'Mobile app', 150000, 'CK', 'Vietcombank', '1369189189', 'PHAM THI NGOC ANH', '2026-12-02', '10:09', 'Khách huỷ trên app', ''],
+  ['VE930501-01', 'Nam Định → Hà Nội', '2026-12-04', '06:00', '45 Văn Cao, P. Năng Tĩnh, Nam Định', 'Bến xe Giáp Bát, HN', 'Trần Quốc Việt', 1995, '0912 778 204', 'Tổng đài', 180000, 'CK', 'Techcombank', '19033667788012', 'TRAN QUOC VIET', '2026-12-03', '14:22', 'Tổng đài · Linh', '2026-12-04 08:15'],
+  ['VE930522-03', 'Hà Nội → Nam Định', '2026-12-05', '17:00', 'Big C Thăng Long, HN', 'KĐT Hoà Vượng, Nam Định', 'Nguyễn Thu Trang', 1999, '0983 102 557', 'Mobile app', 180000, 'CK', '', '', '', '2026-12-04', '20:41', 'Khách huỷ trên app', ''],
+  ['VE930538-01', 'Việt Trì → Hà Nội', '2026-12-05', '07:00', 'Bến xe Việt Trì', 'Mỹ Đình, HN', 'Lê Văn Bình', 1988, '0977 330 118', 'Mobile app', 160000, 'CK', 'BIDV', '21510000887766', 'LE VAN BINH', '2026-12-04', '22:03', 'Khách huỷ trên app', '2026-12-05 09:30'],
+  ['VE930560-02', 'Hà Nội → Yên Bái', '2026-12-06', '13:00', 'Mỹ Đình, HN', 'TP Yên Bái', 'Đỗ Thị Mai', 2001, '0868 455 210', 'Đại lý Hoàng Long', 230000, 'CK', 'VietinBank', '108866123456', 'DO THI MAI', '2026-12-05', '18:10', 'Đại lý Hoàng Long', ''],
+  ['VE930577-01', 'Hà Nội → Ninh Bình', '2026-12-07', '09:00', '12 Láng Hạ, Đống Đa, HN', 'Phố cổ Hoa Lư, Ninh Bình', 'Vũ Minh Tuấn', 1992, '0904 662 391', 'Mobile app', 300000, 'CK', 'ACB', '9988776655', 'VU MINH TUAN', '2026-12-06', '07:55', 'Khách huỷ trên app', ''],
+  ['VE930590-04', 'Nam Định → Hà Nội', '2026-12-07', '05:20', 'Thị trấn Mỹ Lộc, Nam Định', 'Royal City, Thanh Xuân, HN', 'Bùi Thị Lan', 1985, '0389 004 455', 'Tổng đài', 180000, 'CK', 'Agribank', '2900205123456', 'BUI THI LAN', '2026-12-06', '21:47', 'Tổng đài · Hà', ''],
+  ['VE930611-01', 'Thái Bình → Hà Nội', '2026-12-08', '06:30', 'Vũ Thư, Thái Bình', 'Times City, Hai Bà Trưng, HN', 'Ngô Đức Huy', 1997, '0936 220 774', 'Mobile app', 150000, 'CK', 'VPBank', '177889900', 'NGO DUC HUY', '2026-12-07', '19:02', 'Khách huỷ trên app', ''],
+  ['VE930630-02', 'Hà Nội → Phú Thọ', '2026-12-09', '15:00', 'Mỹ Đình, HN', 'TX Phú Thọ', 'Hoàng Thị Yến', 2000, '0965 118 902', 'Mobile app', 200000, 'CK', 'TPBank', '00012345678', 'HOANG THI YEN', '2026-12-08', '07:41', 'Khách huỷ trên app', '']
+];
+const DISC = { 'VE930433-02': 30000, 'VE930577-01': 50000, 'VE930611-01': 20000 };
+const INIT = RAW.map((r, i) => { const [code, lot, goD, goT, pick, drop, name, yob, phone, src, amt, pay, bank, acc, owner, cxD, cxT, cxBy, ex] = r; const disc = DISC[code] || 0; return { id: i + 1, code, lot, goD, goT, pick, drop, name, yob, phone, src, price: amt + disc, disc, amt, pay, bank, acc, owner, cxD, cxT, cxBy, ex }; });
+const money = n => Number(n).toLocaleString('vi-VN') + 'đ';
+const fmtD = s => s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4);
+const PER = 8, D0 = '2026-12-02', D1 = '2026-12-08';
+const stripVN = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toUpperCase();
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { list: INIT, q: '', dFrom: D0, dTo: D1, dGo: '', st: '', src: '', menu: null, page: 1, sel: [], ed: null, conf: null, toast: '', polH: 4, polEd: null }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const flash = m => { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2800); };
+    const q = stripVN(st.q.trim()), qd = st.q.replace(/\D/g, '');
+    const filtered = st.list.filter(r => (!st.dFrom || r.cxD >= st.dFrom) && (!st.dTo || r.cxD <= st.dTo) && (!st.dGo || r.goD === st.dGo)
+      && (!st.st || (st.st === 'Đã xuất') === !!r.ex) && (!st.src || r.src === st.src)
+      && (!q || stripVN(r.code + ' ' + r.name).indexOf(q) >= 0 || (qd.length >= 3 && r.phone.replace(/\D/g, '').indexOf(qd) >= 0)))
+      .sort((a, b) => (b.cxD + b.cxT).localeCompare(a.cxD + a.cxT));
+    const mk = (key, list) => { const v = st[key]; return { on: !!v, off: !v, value: v, cls: v ? 'on' : '', open: st.menu === key,
+      toggle: () => this.setState({ menu: this.state.menu === key ? null : key }),
+      clear: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ [key]: '', menu: null, page: 1 }); },
+      opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => this.setState({ [key]: o === v ? '' : o, menu: null, page: 1 }) })) }; };
+    const sumA = l => l.reduce((a, r) => a + r.amt, 0);
+    const wait = filtered.filter(r => !r.ex), done = filtered.filter(r => r.ex);
+    const s = { n: filtered.length, amt: money(sumA(filtered)), wait: wait.length + ' · ' + money(sumA(wait)), done: done.length + ' · ' + money(sumA(done)) };
+    const nPages = Math.max(1, Math.ceil(filtered.length / PER)), pg = Math.min(st.page, nPages), start = (pg - 1) * PER;
+    const pageRows = filtered.slice(start, start + PER);
+    const rows = pageRows.map(r => { const ck = st.sel.indexOf(r.id) >= 0; return {
+      code: r.code, lot: r.lot, goT: r.goT, goD: fmtD(r.goD), pick: r.pick, drop: r.drop, name: r.name, phone: r.phone, yob: r.yob, src: r.src,
+      amt: money(r.amt), pay: r.disc ? 'Giá ' + money(r.price) + ' · giảm ' + money(r.disc) : 'Khách đã chuyển khoản', hasBank: !!r.acc, noBank: !r.acc, bank: r.bank, acc: r.acc, owner: r.owner, canEdit: !r.ex,
+      cxT: r.cxT, cxD: fmtD(r.cxD), cxBy: r.cxBy, st: r.ex ? 'Đã xuất' : 'Chưa xuất', stCls: r.ex ? 'm-status success' : 'm-status warning',
+      stSub: r.ex ? r.ex.slice(11) + ' ' + fmtD(r.ex.slice(0, 10)) : (r.acc ? 'Sẵn sàng chuyển' : 'Thiếu tài khoản'),
+      canSel: !r.ex, checked: ck, toggle: () => this.setState({ sel: ck ? st.sel.filter(x => x !== r.id) : st.sel.concat([r.id]) }),
+      edit: () => this.setState({ menu: null, ed: { id: r.id, bank: r.bank, acc: r.acc, owner: r.owner, tried: false } }) }; });
+    const selIds = pageRows.filter(r => !r.ex).map(r => r.id), allSel = selIds.length > 0 && selIds.every(x => st.sel.indexOf(x) >= 0);
+    const selRows = st.list.filter(r => st.sel.indexOf(r.id) >= 0);
+    const E = st.ed; let e = { show: false };
+    if (E) { const r = st.list.find(x => x.id === E.id); const set = o => this.setState({ ed: Object.assign({}, this.state.ed, o) });
+      const isOpen = st.menu === 'e-bank';
+      const err = !E.bank ? 'Chọn ngân hàng' : !/^\d{6,19}$/.test(E.acc) ? 'Số tài khoản gồm 6–19 chữ số' : !E.owner.trim() ? 'Nhập tên chủ tài khoản' : '';
+      e = { show: true, sub: r.code + ' · ' + r.name,
+        bank: { text: E.bank || 'Chọn ngân hàng', open: isOpen, boxCls: isOpen ? 'open' : '', toggle: () => this.setState({ menu: isOpen ? null : 'e-bank' }),
+          opts: BANKS.map(b => ({ label: b, on: b === E.bank, cls: b === E.bank ? 'on' : '', sel: b === E.bank ? 'true' : 'false', pick: () => { set({ bank: b }); this.setState({ menu: null }); } })) },
+        acc: E.acc, onAcc: ev => set({ acc: ev.target.value.replace(/\D/g, '') }), owner: E.owner, onOwner: ev => set({ owner: stripVN(ev.target.value) }),
+        accErr: E.tried && !/^\d{6,19}$/.test(E.acc) ? 'err' : '', ownErr: E.tried && !E.owner.trim() ? 'err' : '',
+        amt: money(r.amt), name: r.name, errOn: !!(E.tried && err), err,
+        close: () => this.setState({ ed: null, menu: null }),
+        save: () => { if (err) { set({ tried: true }); return; }
+          this.setState({ list: st.list.map(x => x.id === E.id ? Object.assign({}, x, { bank: E.bank, acc: E.acc, owner: E.owner.trim() }) : x), ed: null, menu: null });
+          flash('Đã lưu tài khoản nhận hoàn của ' + r.name); } }; }
+    const askExport = ids => { const l = st.list.filter(r => ids.indexOf(r.id) >= 0 && !r.ex); this.setState({ conf: { ids: l.map(r => r.id) } }); };
+    const C = st.conf; let x = { show: false };
+    if (C) { const l = st.list.filter(r => C.ids.indexOf(r.id) >= 0), ok = l.filter(r => r.acc), miss = l.length - ok.length;
+      x = { show: true, n: ok.length, amt: money(sumA(ok)), skipOn: miss > 0, skip: miss + ' hợp đồng chưa có tài khoản nhận hoàn nên không được đưa vào file.', no: () => this.setState({ conf: null }),
+        yes: () => { if (!ok.length) { this.setState({ conf: null }); flash('Không có hợp đồng nào đủ thông tin tài khoản'); return; }
+          const now = '2026-12-08 ' + '09:05', okIds = ok.map(r => r.id);
+          this.setState({ list: st.list.map(r => okIds.indexOf(r.id) >= 0 ? Object.assign({}, r, { ex: now }) : r), conf: null, sel: st.sel.filter(i => okIds.indexOf(i) < 0) });
+          flash('Đã xuất file ChuyenTienHoan_08-12-2026.xlsx · ' + ok.length + ' hợp đồng · ' + money(sumA(ok))); } }; }
+    const PE = st.polEd, pBad = PE !== null && !(PE.v >= 1 && PE.v <= 72);
+    const pd = PE === null ? { show: false } : { show: true, val: PE.v || '', onVal: ev => this.setState({ polEd: { v: parseInt(String(ev.target.value).replace(/\D/g, ''), 10) || 0, tried: PE.tried } }),
+      errOn: !!(PE.tried && pBad), errCls: PE.tried && pBad ? 'err' : '', close: () => this.setState({ polEd: null }),
+      save: () => { if (pBad) { this.setState({ polEd: { v: PE.v, tried: true } }); return; } this.setState({ polH: PE.v, polEd: null }); flash('Đã đổi chính sách: huỷ trước ' + PE.v + ' tiếng được hoàn 100%'); } };
+    return {
+      pol: { h: st.polH, edit: () => this.setState({ polEd: { v: st.polH, tried: false } }) }, pd,
+      s, q: st.q, onQ: ev => this.setState({ q: ev.target.value, page: 1 }),
+      dFrom: st.dFrom, dTo: st.dTo, onFrom: ev => { const v = ev.target.value; this.setState({ dFrom: v, dTo: st.dTo && v > st.dTo ? v : st.dTo, page: 1 }); }, onTo: ev => this.setState({ dTo: ev.target.value, page: 1 }),
+      dGo: st.dGo, onGo: ev => this.setState({ dGo: ev.target.value, page: 1 }),
+      f: { st: mk('st', ['Chưa xuất', 'Đã xuất']), src: mk('src', SRCS) }, closeMenus: () => this.setState({ menu: null }),
+      anyActive: !!(st.q || st.st || st.src || st.dGo || st.dFrom !== D0 || st.dTo !== D1),
+      clearAll: () => this.setState({ q: '', st: '', src: '', dGo: '', dFrom: D0, dTo: D1, menu: null, page: 1 }),
+      rows, empty: rows.length === 0, total: filtered.length, from: filtered.length ? start + 1 : 0, to: start + rows.length,
+      pages: Array.from({ length: nPages }, (_, i) => ({ n: i + 1, cls: i + 1 === pg ? 'on' : '', cur: i + 1 === pg ? 'page' : 'false', go: () => this.setState({ page: i + 1 }) })),
+      prevDis: pg <= 1, nextDis: pg >= nPages, prev: () => this.setState({ page: Math.max(1, pg - 1) }), next: () => this.setState({ page: Math.min(nPages, pg + 1) }),
+      allSel, toggleAll: () => this.setState({ sel: allSel ? st.sel.filter(i => selIds.indexOf(i) < 0) : st.sel.concat(selIds.filter(i => st.sel.indexOf(i) < 0)) }),
+      bulkOn: st.sel.length > 0, selN: st.sel.length, selAmt: money(sumA(selRows)), clearSel: () => this.setState({ sel: [] }),
+      exportPaySel: () => askExport(st.sel), exportPayAll: () => askExport(filtered.map(r => r.id)),
+      exportX: () => flash('Đã xuất file HopDongHuyHoanTien_' + st.dFrom.slice(8) + st.dFrom.slice(5, 7) + '-' + st.dTo.slice(8) + st.dTo.slice(5, 7) + '.xlsx'),
+      e, x, toastOn: !!st.toast, toast: st.toast
+    };
+  }
+}
+
+</script>
+</body>
+</html>

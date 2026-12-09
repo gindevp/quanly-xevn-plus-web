@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thiết lập điểm đón trả</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.pt-table td{white-space:nowrap}
+.pt-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.pt-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.pt-table .c{text-align:center}
+.pt-table .act{width:56px;text-align:center}
+.pt-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.dd-table td{white-space:nowrap}
+.dd-table .nm{font-weight:600;color:var(--on-surface);white-space:normal;min-width:200px;max-width:280px}
+.dd-table .gps{font-variant-numeric:tabular-nums;color:var(--on-surface-variant);font-size:12px}
+.dd-table .fee{font-variant-numeric:tabular-nums;text-align:right}
+.dd-table .act{width:88px}
+.dd-table .rule{color:var(--on-surface-variant);white-space:normal;max-width:220px}
+.icon-btn.del:hover{background:color-mix(in srgb, var(--error-container) 50%, transparent);color:var(--error)}
+.dlg.big{max-width:880px;max-height:calc(100vh - 48px);overflow-y:auto;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}
+.span4{grid-column:span 4}
+.map{position:relative;height:220px;border-radius:var(--corner-large);overflow:hidden;cursor:crosshair;border:1px solid var(--outline-variant);
+  background:
+    linear-gradient(90deg, transparent 31%, var(--surface-container-high) 31%, var(--surface-container-high) 33%, transparent 33%),
+    linear-gradient(0deg, transparent 46%, var(--surface-container-high) 46%, var(--surface-container-high) 49%, transparent 49%),
+    linear-gradient(90deg, transparent 72%, var(--surface-container-high) 72%, var(--surface-container-high) 73.5%, transparent 73.5%),
+    linear-gradient(0deg, transparent 18%, var(--surface-container) 18%, var(--surface-container) 19.5%, transparent 19.5%),
+    linear-gradient(0deg, transparent 78%, var(--surface-container) 78%, var(--surface-container) 79.5%, transparent 79.5%),
+    linear-gradient(135deg, var(--surface-container-low), var(--surface-container-lowest))}
+.map .lake{position:absolute;left:76%;top:22%;width:14%;height:48%;border-radius:45% 55% 50% 50%;background:color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-lowest))}
+.map .park{position:absolute;left:8%;top:58%;width:16%;height:26%;border-radius:var(--corner-medium);background:color-mix(in srgb, var(--success-container) 45%, var(--surface-container-lowest))}
+.map .pin{position:absolute;transform:translate(-50%,-100%);color:var(--error);pointer-events:none}
+.map .pin .ms{font-size:36px;font-variation-settings:'FILL' 1;filter:drop-shadow(0 2px 2px rgb(0 0 0 / .25))}
+.map .tip{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:var(--corner-full);background:var(--surface-container-lowest);box-shadow:var(--elevation-1);font:500 12px/16px var(--font-plain);color:var(--on-surface-variant);pointer-events:none}
+.sec{margin:4px 0 -4px;font:600 12px/16px var(--font-plain);letter-spacing:.4px;text-transform:uppercase;color:var(--on-surface-variant)}
+.days{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}
+.day{min-width:40px;height:32px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer}
+.day.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container);font-weight:600}
+.day:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box input[type=date]{font-variant-numeric:tabular-nums}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.dlg .muted{display:flex;align-items:center;height:36px;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.trange{display:flex;align-items:center;gap:8px}
+.trange .dd{flex:1}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Thiết lập điểm đón trả" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <h1 class="page-title">Thiết lập điểm đón trả</h1>
+  <button class="m-btn filled" onClick="{{openAdd}}"><span class="ms" aria-hidden="true">add_location_alt</span>Thêm điểm đón trả</button>
+</header>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Danh sách điểm đón trả</h2>
+  <div class="fbar" role="search" aria-label="Lọc điểm đón trả">
+    <label class="fsearch"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Tên điểm hoặc quận/huyện" aria-label="Tìm điểm đón trả" value="{{q}}" onInput="{{onQ}}"></label>
+    <div class="fwrap">
+      <button class="fchip {{f.prov.cls}}" aria-haspopup="listbox" aria-expanded="{{f.prov.open}}" onClick="{{f.prov.toggle}}"><span class="k">Tỉnh/thành phố</span><sc-if value="{{f.prov.on}}" hint-placeholder-val="{{false}}">: {{f.prov.value}}<span class="fx" role="button" aria-label="Bỏ lọc Tỉnh/thành phố" onClick="{{f.prov.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.prov.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.prov.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Tỉnh/thành phố">
+          <sc-for list="{{f.prov.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div class="fwrap">
+      <button class="fchip {{f.kind.cls}}" aria-haspopup="listbox" aria-expanded="{{f.kind.open}}" onClick="{{f.kind.toggle}}"><span class="k">Đón trả tại</span><sc-if value="{{f.kind.on}}" hint-placeholder-val="{{false}}">: {{f.kind.value}}<span class="fx" role="button" aria-label="Bỏ lọc Đón trả tại" onClick="{{f.kind.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.kind.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.kind.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Đón trả tại">
+          <sc-for list="{{f.kind.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{anyActive}}" hint-placeholder-val="{{false}}"><button class="m-btn text" onClick="{{clearAll}}" style="height: 32px;">Xoá lọc</button></sc-if>
+  </div>
+  <div class="scroll-x">
+    <table class="m-table dd-table">
+      <thead><tr><th class="stt">STT</th><th>Tên điểm đón trả</th><th>Đón trả tại</th><th>Tỉnh/thành phố</th><th>Quận/huyện</th><th>Toạ độ GPS</th><th class="r">Phí phát sinh</th><th>Không đón/trả</th><th class="act">Tác vụ</th></tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+          <tr>
+            <td class="stt">{{r.stt}}</td>
+            <td class="nm">{{r.name}}</td>
+            <td>{{r.kind}}</td>
+            <td>{{r.prov}}</td>
+            <td>{{r.dist}}</td>
+            <td class="gps">{{r.gps}}</td>
+            <td class="fee">{{r.feeTxt}}</td>
+            <td class="rule">{{r.ruleTxt}}</td>
+            <td class="act"><button class="icon-btn" title="Sửa" aria-label="Sửa {{r.name}}" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">edit</span></button><button class="icon-btn del" title="Xoá" aria-label="Xoá {{r.name}}" onClick="{{r.del}}"><span class="ms" aria-hidden="true">delete</span></button></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="empty-row">Không có điểm đón trả nào khớp bộ lọc.</div></sc-if>
+  <div class="m-pager">
+    <div class="left"><span>Hiển thị {{from}}–{{to}} trên {{total}} điểm</span></div>
+    <div class="btns">
+      <button class="pg" disabled="{{prevDis}}" aria-label="Trang trước" onClick="{{prev}}"><span class="ms" aria-hidden="true">chevron_left</span></button>
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="2"><button class="pg {{p.cls}}" aria-current="{{p.cur}}" onClick="{{p.go}}">{{p.n}}</button></sc-for>
+      <button class="pg" disabled="{{nextDis}}" aria-label="Trang sau" onClick="{{next}}"><span class="ms" aria-hidden="true">chevron_right</span></button>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{e.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg big" role="dialog" aria-modal="true" aria-labelledby="dd-t">
+      <div style="display: flex; align-items: flex-start; gap: 12px;">
+        <h2 id="dd-t" style="flex: 1;">{{e.title}}</h2>
+        <button class="m-row-del" aria-label="Đóng" onClick="{{e.close}}"><span class="ms" aria-hidden="true">close</span></button>
+      </div>
+      <div class="g4">
+        <div class="m-field span4 {{e.err.name}}"><label for="dd-ten">Tên điểm đón trả</label><div class="box"><input id="dd-ten" placeholder="VD: Số 31A Nguyễn Quốc Trị, Yên Hoà, Hà Nội" value="{{e.name}}" onInput="{{e.on.name}}"></div><sc-if value="{{e.msgOn.name}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.name}}</span></sc-if></div>
+        <div class="m-field dd "><label id="l-kind">Đón trả tại</label><button type="button" class="box {{e.kind.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.kind.open}}" aria-labelledby="l-kind" onClick="{{e.kind.toggle}}"><span class="v">{{e.kind.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.kind.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-kind"><sc-for list="{{e.kind.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div><div class="m-field dd "><label id="l-prov">Tỉnh/thành phố</label><button type="button" class="box {{e.prov.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.prov.open}}" aria-labelledby="l-prov" onClick="{{e.prov.toggle}}"><span class="v">{{e.prov.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.prov.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-prov"><sc-for list="{{e.prov.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div><div class="m-field  {{e.err.dist}}"><label for="dd-qh">Quận/huyện</label><div class="box"><input id="dd-qh" placeholder="VD: Cầu Giấy" value="{{e.dist}}" onInput="{{e.on.dist}}"></div><sc-if value="{{e.msgOn.dist}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.dist}}</span></sc-if></div><div></div>
+        <div class="m-field  {{e.err.lat}}"><label for="dd-lat">Latitude GPS</label><div class="box"><input id="dd-lat" placeholder="VD: 21.0285" value="{{e.lat}}" onInput="{{e.on.lat}}"></div><sc-if value="{{e.msgOn.lat}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.lat}}</span></sc-if></div><div class="m-field  {{e.err.lng}}"><label for="dd-lng">Longitude GPS</label><div class="box"><input id="dd-lng" placeholder="VD: 105.8542" value="{{e.lng}}" onInput="{{e.on.lng}}"></div><sc-if value="{{e.msgOn.lng}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.lng}}</span></sc-if></div>
+        <div class="span2" style="display: flex; align-items: flex-end; padding-bottom: 8px; font: 400 12px/16px var(--font-plain); color: var(--on-surface-variant);">Bấm lên bản đồ để chọn vị trí, toạ độ sẽ tự điền.</div>
+        <div class="map span4" role="button" tabindex="0" aria-label="Bản đồ chọn vị trí điểm đón trả" onClick="{{e.onMap}}">
+          <span class="lake" aria-hidden="true"></span><span class="park" aria-hidden="true"></span>
+          <sc-if value="{{e.hasPin}}" hint-placeholder-val="{{true}}"><span class="pin" style="{{e.pinStyle}}"><span class="ms" aria-hidden="true">location_on</span></span></sc-if>
+          <span class="tip">{{e.mapTip}}</span>
+        </div>
+        <div class="m-field  {{e.err.fee}}"><label for="dd-phi">Phí phát sinh thêm</label><div class="box"><input id="dd-phi" placeholder="0" value="{{e.fee}}" onInput="{{e.on.fee}}"></div><sc-if value="{{e.msgOn.fee}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.fee}}</span></sc-if></div><div class="span2 muted" style="align-self: end;">đ / khách · để trống nếu không thu thêm</div><div></div>
+        <div class="sec span4">Cấu hình không đón/trả</div>
+        <div class="m-field dd "><label id="l-mode">Áp dụng theo</label><button type="button" class="box {{e.mode.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.mode.open}}" aria-labelledby="l-mode" onClick="{{e.mode.toggle}}"><span class="v">{{e.mode.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.mode.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-mode"><sc-for list="{{e.mode.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div>
+        <div class="m-field span2"><label>Ngày áp dụng</label>
+          <sc-if value="{{e.isWeekly}}" hint-placeholder-val="{{false}}"><div class="days" role="group" aria-label="Chọn thứ"><sc-for list="{{e.days}}" as="d" hint-placeholder-count="7"><button class="{{d.cls}}" aria-pressed="{{d.pressed}}" onClick="{{d.toggle}}">{{d.label}}</button></sc-for></div></sc-if>
+          <sc-if value="{{e.isDate}}" hint-placeholder-val="{{false}}"><div class="box"><input type="date" value="{{e.date}}" onInput="{{e.onDate}}" onChange="{{e.onDate}}" aria-label="Ngày không đón trả"></div></sc-if>
+          <sc-if value="{{e.isDaily}}" hint-placeholder-val="{{false}}"><span class="muted">Áp dụng tất cả các ngày</span></sc-if>
+          <sc-if value="{{e.isNone}}" hint-placeholder-val="{{true}}"><span class="muted">Đón trả bình thường, không giới hạn</span></sc-if>
+          <sc-if value="{{e.daysMsgOn}}" hint-placeholder-val="{{false}}"><span class="sup" style="color: var(--error);">Chọn ít nhất 1 ngày</span></sc-if>
+        </div>
+        <div class="m-field"><label>Giờ áp dụng</label>
+          <sc-if value="{{e.notNone}}" hint-placeholder-val="{{false}}"><div class="trange"><div class="m-field dd"><button type="button" class="box {{e.tFrom.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.tFrom.open}}" aria-labelledby="l-tFrom" onClick="{{e.tFrom.toggle}}"><span class="v">{{e.tFrom.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.tFrom.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-tFrom"><sc-for list="{{e.tFrom.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div><span aria-hidden="true">–</span><div class="m-field dd"><button type="button" class="box {{e.tTo.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.tTo.open}}" aria-labelledby="l-tTo" onClick="{{e.tTo.toggle}}"><span class="v">{{e.tTo.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.tTo.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-tTo"><sc-for list="{{e.tTo.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div></div></sc-if>
+          <sc-if value="{{e.isNone}}" hint-placeholder-val="{{true}}"><span class="muted">—</span></sc-if>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+        <button class="m-btn ghost" onClick="{{e.close}}">Quay lại</button>
+        <button class="m-btn filled" onClick="{{e.save}}"><span class="ms" aria-hidden="true">check</span>Lưu thông tin</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{x.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dd-x" style="max-width: 440px;">
+      <h2 id="dd-x">Xoá điểm {{x.name}}?</h2>
+      <p style="margin: 0; color: var(--on-surface-variant); font: 400 14px/20px var(--font-plain);">{{x.text}}</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="m-btn ghost" onClick="{{x.no}}">Không xoá</button>
+        <button class="m-btn danger" onClick="{{x.yes}}"><span class="ms" aria-hidden="true">delete</span>Xoá điểm</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}</div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+
+const PROVS = ['Hà Nội', 'Nam Định', 'Thái Bình', 'Ninh Bình', 'Việt Trì', 'Phú Thọ', 'Yên Bái'];
+const CENTER = { 'Hà Nội': [21.0285, 105.8542], 'Nam Định': [20.4388, 106.1621], 'Thái Bình': [20.4463, 106.3366], 'Ninh Bình': [20.2506, 105.9745], 'Việt Trì': [21.3227, 105.4019], 'Phú Thọ': [21.4011, 105.2280], 'Yên Bái': [21.7229, 104.9113] };
+const KINDS = ['Tại văn phòng', 'Tại điểm hẹn', 'Tận nhà'];
+const MODES = ['Không áp dụng', 'Hàng ngày', 'Hàng tuần', 'Ngày cụ thể'];
+const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const STEPS = Array.from({ length: 48 }, (_, i) => String(Math.floor(i / 2)).padStart(2, '0') + ':' + (i % 2 ? '30' : '00'));
+const R = (name, kind, prov, dist, x, y, fee, rule) => ({ name, kind, prov, dist, x, y, fee: fee || 0, rule: rule || { mode: 'Không áp dụng', days: [], date: '', from: '22:00', to: '05:00' } });
+const INIT = [
+  R('Số 31A Nguyễn Quốc Trị, Yên Hoà', 'Tại văn phòng', 'Hà Nội', 'Cầu Giấy', .38, .44),
+  R('Giáp Bát', 'Tại điểm hẹn', 'Hà Nội', 'Hoàng Mai', .55, .78),
+  R('Bến xe Nước Ngầm', 'Tại điểm hẹn', 'Hà Nội', 'Hoàng Mai', .58, .86),
+  R('Hà Đông', 'Tại điểm hẹn', 'Hà Nội', 'Hà Đông', .22, .7),
+  R('Big C Thăng Long', 'Tại điểm hẹn', 'Hà Nội', 'Cầu Giấy', .34, .5),
+  R('Mỹ Đình', 'Tại điểm hẹn', 'Hà Nội', 'Nam Từ Liêm', .26, .4),
+  R('Sân bay Nội Bài', 'Tại điểm hẹn', 'Hà Nội', 'Sóc Sơn', .5, .08, 100000, { mode: 'Hàng ngày', days: [], date: '', from: '23:00', to: '04:30' }),
+  R('VP Nam Định', 'Tại văn phòng', 'Nam Định', 'TP Nam Định', .5, .5),
+  R('Mỹ Lộc', 'Tận nhà', 'Nam Định', 'Mỹ Lộc', .3, .3, 20000),
+  R('Ngã tư Hoà Vượng', 'Tại điểm hẹn', 'Nam Định', 'TP Nam Định', .6, .4),
+  R('KS White Palace', 'Tại điểm hẹn', 'Nam Định', 'TP Nam Định', .55, .55, 20000, { mode: 'Hàng tuần', days: ['CN'], date: '', from: '06:00', to: '09:00' }),
+  R('VP Thái Bình', 'Tại văn phòng', 'Thái Bình', 'TP Thái Bình', .5, .5),
+  R('Bồ Xuyên', 'Tận nhà', 'Thái Bình', 'TP Thái Bình', .45, .4, 30000),
+  R('Tam Cốc', 'Tại điểm hẹn', 'Ninh Bình', 'Hoa Lư', .4, .65, 20000, { mode: 'Ngày cụ thể', days: [], date: '2026-12-24', from: '00:00', to: '23:30' })
+].map((p, i) => Object.assign({ id: i + 1 }, p));
+const PER = 10;
+const toLatLng = (prov, x, y) => { const c = CENTER[prov] || CENTER['Hà Nội']; return [(c[0] + (0.5 - y) * 0.04).toFixed(5), (c[1] + (x - 0.5) * 0.06).toFixed(5)]; };
+const ruleTxt = r => r.mode === 'Không áp dụng' ? '—' : (r.mode === 'Hàng ngày' ? 'Hàng ngày' : r.mode === 'Hàng tuần' ? 'Hàng tuần: ' + r.days.join(', ') : 'Ngày ' + r.date.split('-').reverse().join('/')) + ' · ' + r.from + '–' + r.to;
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { list: INIT, q: '', prov: '', kind: '', menu: null, page: 1, ed: null, del: null, toast: '' }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const flash = m => { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); };
+    const q = st.q.trim().toLowerCase();
+    const filtered = st.list.filter(p => (!st.prov || p.prov === st.prov) && (!st.kind || p.kind === st.kind) && (!q || (p.name + ' ' + p.dist).toLowerCase().indexOf(q) >= 0));
+    const total = filtered.length, nPages = Math.max(1, Math.ceil(total / PER)), pg = Math.min(st.page, nPages), start = (pg - 1) * PER;
+    const mk = (key, list) => { const v = st[key]; return { on: !!v, off: !v, value: v, cls: v ? 'on' : '', open: st.menu === key,
+      toggle: () => this.setState({ menu: this.state.menu === key ? null : key }),
+      clear: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ [key]: '', menu: null, page: 1 }); },
+      opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => this.setState({ [key]: o === v ? '' : o, menu: null, page: 1 }) })) }; };
+    const open = p => this.setState({ menu: null, ed: p ? Object.assign({ tried: false, latTxt: '', lngTxt: '' }, JSON.parse(JSON.stringify(p))) : { id: 0, name: '', kind: 'Tại điểm hẹn', prov: 'Hà Nội', dist: '', x: null, y: null, fee: 0, rule: { mode: 'Không áp dụng', days: [], date: '', from: '22:00', to: '05:00' }, tried: false } });
+    const rows = filtered.slice(start, start + PER).map((p, i) => { const ll = toLatLng(p.prov, p.x, p.y); return { stt: start + i + 1, name: p.name, kind: p.kind, prov: p.prov, dist: p.dist,
+      gps: ll[0] + ', ' + ll[1], feeTxt: p.fee ? p.fee.toLocaleString('vi-VN') + 'đ' : '—', ruleTxt: ruleTxt(p.rule), edit: () => open(p), del: () => this.setState({ del: p }) }; });
+
+    const E = st.ed; let e = { show: false, err: {}, msg: {}, msgOn: {}, on: {} };
+    if (E) {
+      const set = o => this.setState({ ed: Object.assign({}, this.state.ed, o) });
+      const setRule = o => set({ rule: Object.assign({}, this.state.ed.rule, o) });
+      const hasPos = E.x !== null && E.x !== undefined;
+      const ll = hasPos ? toLatLng(E.prov, E.x, E.y) : ['', ''];
+      const nm = E.name.trim();
+      const msg = { name: !nm ? 'Nhập tên điểm đón trả' : st.list.some(p => p.id !== E.id && p.name.toLowerCase() === nm.toLowerCase()) ? 'Điểm này đã có trong danh sách' : '',
+        dist: E.dist.trim() ? '' : 'Nhập quận/huyện', lat: hasPos ? '' : 'Chọn vị trí trên bản đồ', lng: '', fee: '' };
+      const daysBad = E.rule.mode === 'Hàng tuần' && E.rule.days.length === 0;
+      const dateBad = E.rule.mode === 'Ngày cụ thể' && !E.rule.date;
+      const ddm = (key, list, get, put) => { const v = get(), openM = st.menu === 'e-' + key;
+        return { text: v, open: openM, boxCls: openM ? 'open' : '', toggle: () => this.setState({ menu: this.state.menu === 'e-' + key ? null : 'e-' + key }),
+          opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => { put(o); this.setState({ menu: null }); } })) }; };
+      const keys = ['name', 'dist', 'lat', 'lng', 'fee'];
+      e = { show: true, title: E.id ? 'Sửa điểm đón trả' : 'Thêm điểm đón trả',
+        name: E.name, dist: E.dist, lat: ll[0], lng: ll[1], fee: E.fee ? E.fee.toLocaleString('vi-VN') : '',
+        on: { name: ev => set({ name: ev.target.value }), dist: ev => set({ dist: ev.target.value }),
+          lat: () => {}, lng: () => {}, fee: ev => set({ fee: parseInt(String(ev.target.value).replace(/\D/g, ''), 10) || 0 }) },
+        err: Object.fromEntries(keys.map(k => [k, E.tried && msg[k] ? 'err' : ''])), msgOn: Object.fromEntries(keys.map(k => [k, !!(E.tried && msg[k])])), msg,
+        kind: ddm('kind', KINDS, () => E.kind, o => set({ kind: o })),
+        prov: ddm('prov', PROVS, () => E.prov, o => set({ prov: o })),
+        mode: ddm('mode', MODES, () => E.rule.mode, o => setRule({ mode: o })),
+        tFrom: ddm('tFrom', STEPS, () => E.rule.from, o => setRule({ from: o })),
+        tTo: ddm('tTo', STEPS, () => E.rule.to, o => setRule({ to: o })),
+        isNone: E.rule.mode === 'Không áp dụng', notNone: E.rule.mode !== 'Không áp dụng', isDaily: E.rule.mode === 'Hàng ngày', isWeekly: E.rule.mode === 'Hàng tuần', isDate: E.rule.mode === 'Ngày cụ thể',
+        days: DAYS.map(d => { const on = E.rule.days.indexOf(d) >= 0; return { label: d, cls: 'day' + (on ? ' on' : ''), pressed: on ? 'true' : 'false',
+          toggle: () => setRule({ days: on ? E.rule.days.filter(x => x !== d) : DAYS.filter(x => x === d || E.rule.days.indexOf(x) >= 0) }) }; }),
+        daysMsgOn: !!(E.tried && (daysBad || dateBad)),
+        date: E.rule.date, onDate: ev => setRule({ date: ev.target.value }),
+        hasPin: hasPos, pinStyle: hasPos ? 'left: ' + (E.x * 100).toFixed(1) + '%; top: ' + (E.y * 100).toFixed(1) + '%;' : '',
+        mapTip: hasPos ? 'Bấm chỗ khác để đổi vị trí' : 'Bấm lên bản đồ để đặt vị trí',
+        onMap: ev => { const t = ev.currentTarget, b = t.getBoundingClientRect(); const x = Math.min(1, Math.max(0, (ev.clientX - b.left) / b.width)), y = Math.min(1, Math.max(0, (ev.clientY - b.top) / b.height)); set({ x, y }); },
+        close: () => this.setState({ ed: null, menu: null }),
+        save: () => {
+          if (Object.keys(msg).some(k => msg[k]) || daysBad || dateBad) { set({ tried: true }); return; }
+          const item = { id: E.id || Math.max(0, ...st.list.map(p => p.id)) + 1, name: nm, kind: E.kind, prov: E.prov, dist: E.dist.trim(), x: E.x, y: E.y, fee: E.fee, rule: E.rule };
+          this.setState({ list: E.id ? st.list.map(p => p.id === E.id ? item : p) : st.list.concat([item]), ed: null, menu: null });
+          flash(E.id ? 'Đã lưu điểm ' + nm : 'Đã thêm điểm ' + nm);
+        } };
+    }
+    const D = st.del;
+    const x = D ? { show: true, name: D.name, text: 'Các lộ trình đang dùng điểm này sẽ không còn hiện điểm này khi đặt vé. Không thể hoàn tác.',
+      no: () => this.setState({ del: null }), yes: () => { this.setState({ list: st.list.filter(p => p.id !== D.id), del: null }); flash('Đã xoá điểm ' + D.name); } } : { show: false };
+    return {
+      q: st.q, onQ: ev => this.setState({ q: ev.target.value, page: 1 }),
+      f: { prov: mk('prov', PROVS), kind: mk('kind', KINDS) }, closeMenus: () => this.setState({ menu: null }),
+      anyActive: !!(st.q || st.prov || st.kind), clearAll: () => this.setState({ q: '', prov: '', kind: '', menu: null, page: 1 }),
+      rows, empty: total === 0, total, from: total ? start + 1 : 0, to: Math.min(start + PER, total),
+      pages: Array.from({ length: nPages }, (_, i) => ({ n: i + 1, cls: i + 1 === pg ? 'on' : '', cur: i + 1 === pg ? 'page' : 'false', go: () => this.setState({ page: i + 1 }) })),
+      prevDis: pg <= 1, nextDis: pg >= nPages, prev: () => this.setState({ page: Math.max(1, pg - 1) }), next: () => this.setState({ page: Math.min(nPages, pg + 1) }),
+      openAdd: () => open(null), e, x, toastOn: !!st.toast, toast: st.toast
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Lệnh điều xe</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.pt-table td{white-space:nowrap}
+.pt-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.pt-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.pt-table .c{text-align:center}
+.pt-table .act{width:56px;text-align:center}
+.pt-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.lx-table td{white-space:nowrap}
+.lx-table .nm{font-weight:600;color:var(--on-surface);white-space:normal;min-width:200px;max-width:280px}
+.lx-table .gps{font-variant-numeric:tabular-nums;color:var(--on-surface-variant);font-size:12px}
+.lx-table .fee{font-variant-numeric:tabular-nums;text-align:right}
+.lx-table .act{width:88px}
+.lx-table .rule{color:var(--on-surface-variant);white-space:normal;max-width:220px}
+.icon-btn.del:hover{background:color-mix(in srgb, var(--error-container) 50%, transparent);color:var(--error)}
+.dlg.big{max-width:880px;max-height:calc(100vh - 48px);overflow-y:auto;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}
+.span4{grid-column:span 4}
+.map{position:relative;height:220px;border-radius:var(--corner-large);overflow:hidden;cursor:crosshair;border:1px solid var(--outline-variant);
+  background:
+    linear-gradient(90deg, transparent 31%, var(--surface-container-high) 31%, var(--surface-container-high) 33%, transparent 33%),
+    linear-gradient(0deg, transparent 46%, var(--surface-container-high) 46%, var(--surface-container-high) 49%, transparent 49%),
+    linear-gradient(90deg, transparent 72%, var(--surface-container-high) 72%, var(--surface-container-high) 73.5%, transparent 73.5%),
+    linear-gradient(0deg, transparent 18%, var(--surface-container) 18%, var(--surface-container) 19.5%, transparent 19.5%),
+    linear-gradient(0deg, transparent 78%, var(--surface-container) 78%, var(--surface-container) 79.5%, transparent 79.5%),
+    linear-gradient(135deg, var(--surface-container-low), var(--surface-container-lowest))}
+.map .lake{position:absolute;left:76%;top:22%;width:14%;height:48%;border-radius:45% 55% 50% 50%;background:color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-lowest))}
+.map .park{position:absolute;left:8%;top:58%;width:16%;height:26%;border-radius:var(--corner-medium);background:color-mix(in srgb, var(--success-container) 45%, var(--surface-container-lowest))}
+.map .pin{position:absolute;transform:translate(-50%,-100%);color:var(--error);pointer-events:none}
+.map .pin .ms{font-size:36px;font-variation-settings:'FILL' 1;filter:drop-shadow(0 2px 2px rgb(0 0 0 / .25))}
+.map .tip{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:var(--corner-full);background:var(--surface-container-lowest);box-shadow:var(--elevation-1);font:500 12px/16px var(--font-plain);color:var(--on-surface-variant);pointer-events:none}
+.sec{margin:4px 0 -4px;font:600 12px/16px var(--font-plain);letter-spacing:.4px;text-transform:uppercase;color:var(--on-surface-variant)}
+.days{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}
+.day{min-width:40px;height:32px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer}
+.day.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container);font-weight:600}
+.day:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box input[type=date]{font-variant-numeric:tabular-nums}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.dlg .muted{display:flex;align-items:center;height:36px;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.trange{display:flex;align-items:center;gap:8px}
+.trange .dd{flex:1}
+
+.lx-table td{white-space:nowrap}
+.lx-table .code{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.lx-table .plate{font-weight:600;color:var(--on-surface);letter-spacing:.02em}
+.lx-table .sub2{display:block;font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.lx-table .tm{font-variant-numeric:tabular-nums}
+.lx-table tr.done td:not(.keep){opacity:.55}
+.mv{display:inline-flex;align-items:center;gap:6px}
+.mv .from{color:var(--on-surface-variant)}
+.mv .to{font-weight:600;color:var(--primary)}
+.mv .ms{font-size:18px;color:var(--on-surface-variant)}
+.dlg .ro .box{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field .box input[type=datetime-local]{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.note{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--corner-medium);background:var(--secondary-container);color:var(--on-secondary-container);font:400 13px/18px var(--font-plain)}
+.note .ms{font-size:18px}
+.errbox{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:var(--corner-medium);background:var(--error-container);color:var(--on-error-container);font:400 13px/18px var(--font-plain)}
+.errbox .ms{font-size:18px}
+.tabs2{display:flex;gap:4px;border-bottom:1px solid var(--outline-variant)}
+.tabs2 button{position:relative;height:40px;padding:0 14px;border:0;background:none;color:var(--on-surface-variant);font:500 14px/20px var(--font-plain);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.tabs2 button.on{color:var(--primary);font-weight:600}
+.tabs2 button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.tabs2 .cnt{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;box-sizing:border-box;border-radius:var(--corner-full);background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.tabs2 button.on .cnt{background:var(--primary-container);color:var(--on-primary-container)}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Lệnh điều xe" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <h1 class="page-title">Lệnh điều xe</h1>
+  <button class="m-btn filled" onClick="{{openAdd}}"><span class="ms" aria-hidden="true">add</span>Tạo lệnh điều xe</button>
+</header>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Danh sách lệnh điều xe</h2>
+  <div class="tabs2" role="tablist" aria-label="Trạng thái lệnh">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" class="{{t.cls}}" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}<span class="cnt">{{t.n}}</span></button></sc-for>
+  </div>
+  <div class="fbar" role="search" aria-label="Lọc lệnh điều xe">
+    <label class="fsearch"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="BKS, tài xế, mã lệnh" aria-label="Tìm lệnh" value="{{q}}" onInput="{{onQ}}"></label>
+    <div class="fwrap">
+      <button class="fchip {{f.from.cls}}" aria-haspopup="listbox" aria-expanded="{{f.from.open}}" onClick="{{f.from.toggle}}"><span class="k">Từ tuyến</span><sc-if value="{{f.from.on}}" hint-placeholder-val="{{false}}">: {{f.from.value}}<span class="fx" role="button" aria-label="Bỏ lọc Từ tuyến" onClick="{{f.from.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.from.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.from.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Từ tuyến">
+          <sc-for list="{{f.from.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div class="fwrap">
+      <button class="fchip {{f.to.cls}}" aria-haspopup="listbox" aria-expanded="{{f.to.open}}" onClick="{{f.to.toggle}}"><span class="k">Đến tuyến</span><sc-if value="{{f.to.on}}" hint-placeholder-val="{{false}}">: {{f.to.value}}<span class="fx" role="button" aria-label="Bỏ lọc Đến tuyến" onClick="{{f.to.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.to.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.to.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Đến tuyến">
+          <sc-for list="{{f.to.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{anyActive}}" hint-placeholder-val="{{false}}"><button class="m-btn text" onClick="{{clearAll}}" style="height: 32px;">Xoá lọc</button></sc-if>
+  </div>
+  <div class="scroll-x">
+    <table class="m-table lx-table">
+      <thead><tr><th class="stt">STT</th><th>Mã lệnh</th><th>BKS</th><th>Tài xế</th><th>Điều chuyển</th><th>Bắt đầu</th><th>Kết thúc</th><th>Trạng thái</th><th class="act">Tác vụ</th></tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="7">
+          <tr class="{{r.rowCls}}">
+            <td class="stt">{{r.stt}}</td>
+            <td class="code">{{r.code}}</td>
+            <td class="plate">{{r.plate}}</td>
+            <td>{{r.driver}}<span class="sub2">{{r.phone}}</span></td>
+            <td><span class="mv"><span class="from">{{r.from}}</span><span class="ms" aria-hidden="true">arrow_forward</span><span class="to">{{r.to}}</span></span></td>
+            <td class="tm">{{r.startT}}<span class="sub2">{{r.startD}}</span></td>
+            <td class="tm">{{r.endT}}<span class="sub2">{{r.endD}}</span></td>
+            <td class="keep"><span class="{{r.stCls}}">{{r.st}}</span></td>
+            <td class="act keep">
+              <sc-if value="{{r.canEdit}}" hint-placeholder-val="{{true}}"><button class="icon-btn" title="Sửa" aria-label="Sửa lệnh {{r.code}}" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">edit</span></button></sc-if>
+              <sc-if value="{{r.canStop}}" hint-placeholder-val="{{false}}"><button class="icon-btn" title="Kết thúc sớm" aria-label="Kết thúc sớm lệnh {{r.code}}" onClick="{{r.stop}}"><span class="ms" aria-hidden="true">stop_circle</span></button></sc-if>
+              <sc-if value="{{r.canCancel}}" hint-placeholder-val="{{true}}"><button class="icon-btn del" title="Huỷ lệnh" aria-label="Huỷ lệnh {{r.code}}" onClick="{{r.cancel}}"><span class="ms" aria-hidden="true">delete</span></button></sc-if>
+            </td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="empty-row">Không có lệnh điều xe nào khớp bộ lọc.</div></sc-if>
+</section>
+
+<sc-if value="{{e.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg big" role="dialog" aria-modal="true" aria-labelledby="lx-t">
+      <div style="display: flex; align-items: flex-start; gap: 12px;">
+        <h2 id="lx-t" style="flex: 1;">{{e.title}}</h2>
+        <button class="m-row-del" aria-label="Đóng" onClick="{{e.close}}"><span class="ms" aria-hidden="true">close</span></button>
+      </div>
+      <div class="g4">
+        <div class="m-field dd span2"><label id="l-plate">Biển kiểm soát</label><button type="button" class="box {{e.plate.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.plate.open}}" aria-labelledby="l-plate" onClick="{{e.plate.toggle}}"><span class="v">{{e.plate.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.plate.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-plate"><sc-for list="{{e.plate.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div>
+        <div class="m-field ro span2"><label>Tuyến đang gán</label><div class="box"><span>{{e.fromTxt}}</span></div></div>
+        <div class="m-field dd span2"><label id="l-driver">Tài xế</label><button type="button" class="box {{e.driver.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.driver.open}}" aria-labelledby="l-driver" onClick="{{e.driver.toggle}}"><span class="v">{{e.driver.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.driver.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-driver"><sc-for list="{{e.driver.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div>
+        <div class="m-field ro span2"><label>SĐT tài xế</label><div class="box"><span>{{e.phone}}</span></div></div>
+        <div class="m-field dd span2"><label id="l-to">Tăng cường sang tuyến</label><button type="button" class="box {{e.to.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.to.open}}" aria-labelledby="l-to" onClick="{{e.to.toggle}}"><span class="v">{{e.to.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.to.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-to"><sc-for list="{{e.to.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div><div class="span2"></div>
+        <div class="m-field span2 {{e.startErr}}"><label for="lx-s">Thời gian bắt đầu</label><div class="box"><input id="lx-s" type="datetime-local" step="1800" value="{{e.start}}" onInput="{{e.onStart}}" onChange="{{e.onStart}}"></div></div>
+        <div class="m-field span2 {{e.endErr}}"><label for="lx-e">Thời gian kết thúc</label><div class="box"><input id="lx-e" type="datetime-local" step="1800" value="{{e.end}}" onInput="{{e.onEnd}}" onChange="{{e.onEnd}}"></div></div>
+        <sc-if value="{{e.errOn}}" hint-placeholder-val="{{false}}"><div class="errbox span4"><span class="ms" aria-hidden="true">error</span><span>{{e.err}}</span></div></sc-if>
+        <sc-if value="{{e.noteOn}}" hint-placeholder-val="{{true}}"><div class="note span4"><span class="ms" aria-hidden="true">info</span><span>{{e.note}}</span></div></sc-if>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+        <button class="m-btn ghost" onClick="{{e.close}}">Huỷ</button>
+        <button class="m-btn filled" onClick="{{e.save}}"><span class="ms" aria-hidden="true">check</span>{{e.saveTxt}}</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{x.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="lx-x" style="max-width: 460px;">
+      <h2 id="lx-x">{{x.title}}</h2>
+      <p style="margin: 0; color: var(--on-surface-variant); font: 400 14px/20px var(--font-plain);">{{x.body}}</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="m-btn ghost" onClick="{{x.no}}">Không</button>
+        <button class="{{x.btnCls}}" onClick="{{x.yes}}"><span class="ms" aria-hidden="true">{{x.icon}}</span>{{x.yesTxt}}</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}</div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+
+const NOW = '2026-12-07T13:45';
+const ROUTES = ['Nam Định', 'Thái Bình', 'Ninh Bình', 'Việt Trì', 'Phú Thọ', 'Yên Bái'];
+const DRIVERS = [
+  ['Phạm Thanh Bình', '0912 345 381'], ['Phạm Văn Vũ', '0983 220 120'], ['Trần Đình Thắng', '0904 118 552'],
+  ['Nguyễn Văn Hùng', '0355 762 908'], ['Lê Quang Huy', '0977 431 216'], ['Đỗ Mạnh Cường', '0389 504 445'],
+  ['Vũ Văn Toàn', '0936 650 027'], ['Hoàng Văn Nam', '0961 287 330'], ['Bùi Đức Anh', '0918 903 663'],
+  ['Trịnh Văn Long', '0329 446 581'], ['Ngô Văn Sơn', '0868 115 774'], ['Đặng Quốc Việt', '0965 356 235']
+];
+const PHONE = Object.fromEntries(DRIVERS);
+const VEH = [
+  ['29E03223', 'Nam Định', 'Phạm Thanh Bình'], ['29E03207', 'Nam Định', 'Phạm Văn Vũ'], ['29E03463', 'Nam Định', 'Trần Đình Thắng'],
+  ['18B01526', 'Thái Bình', 'Nguyễn Văn Hùng'], ['18B01874', 'Thái Bình', 'Lê Quang Huy'], ['18B02033', 'Ninh Bình', 'Vũ Văn Toàn'],
+  ['18B02247', 'Việt Trì', 'Bùi Đức Anh'], ['18B02560', 'Yên Bái', 'Đặng Quốc Việt'], ['29E04112', 'Ninh Bình', 'Đỗ Mạnh Cường']
+].map(([plate, route, driver]) => ({ plate, route, driver }));
+const VBY = Object.fromEntries(VEH.map(v => [v.plate, v]));
+const O = (id, plate, driver, to, start, end, cancelled) => ({ id, code: 'LĐX-' + String(id).padStart(4, '0'), plate, driver, from: VBY[plate].route, to, start, end, cancelled: !!cancelled });
+const INIT = [
+  O(128, '29E03223', 'Phạm Thanh Bình', 'Thái Bình', '2026-12-07T05:00', '2026-12-07T21:00'),
+  O(127, '29E03463', 'Trần Đình Thắng', 'Ninh Bình', '2026-12-07T12:00', '2026-12-08T12:00'),
+  O(129, '18B01874', 'Lê Quang Huy', 'Nam Định', '2026-12-08T05:00', '2026-12-10T21:00'),
+  O(130, '18B02247', 'Bùi Đức Anh', 'Phú Thọ', '2026-12-09T06:00', '2026-12-09T18:00'),
+  O(131, '29E03207', 'Ngô Văn Sơn', 'Yên Bái', '2026-12-12T04:30', '2026-12-14T20:00'),
+  O(125, '18B02033', 'Vũ Văn Toàn', 'Nam Định', '2026-12-05T05:00', '2026-12-06T21:00'),
+  O(124, '18B01526', 'Nguyễn Văn Hùng', 'Việt Trì', '2026-12-03T06:00', '2026-12-03T20:00'),
+  O(126, '18B02560', 'Đặng Quốc Việt', 'Phú Thọ', '2026-12-06T05:00', '2026-12-07T21:00', true)
+];
+const statusOf = o => o.cancelled ? 'Đã huỷ' : o.end <= NOW ? 'Đã kết thúc' : o.start <= NOW ? 'Đang hiệu lực' : 'Sắp tới';
+const ST_CLS = { 'Đang hiệu lực': 'm-status success', 'Sắp tới': 'm-status info', 'Đã kết thúc': 'm-status neutral', 'Đã huỷ': 'm-status neutral' };
+const TABS = ['Tất cả', 'Đang hiệu lực', 'Sắp tới', 'Đã kết thúc', 'Đã huỷ'];
+const tm = s => s ? s.slice(11, 16) : '';
+const dm = s => s ? s.slice(8, 10) + '/' + s.slice(5, 7) + '/' + s.slice(0, 4) : '';
+const full = s => tm(s) + ' ' + dm(s);
+const overlap = (a, b) => a.start < b.end && b.start < a.end;
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { list: INIT, tab: 'Tất cả', q: '', from: '', to: '', menu: null, ed: null, conf: null, toast: '' }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const flash = m => { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); };
+    const live = st.list.filter(o => !o.cancelled);
+    const q = st.q.trim().toLowerCase();
+    const base = st.list.filter(o => (!st.from || o.from === st.from) && (!st.to || o.to === st.to) && (!q || (o.plate + ' ' + o.driver + ' ' + o.code).toLowerCase().indexOf(q) >= 0));
+    const order = { 'Đang hiệu lực': 0, 'Sắp tới': 1, 'Đã kết thúc': 2, 'Đã huỷ': 3 };
+    const filtered = base.filter(o => st.tab === 'Tất cả' || statusOf(o) === st.tab)
+      .sort((a, b) => order[statusOf(a)] - order[statusOf(b)] || (statusOf(a) === 'Sắp tới' ? (a.start < b.start ? -1 : 1) : (a.start > b.start ? -1 : 1)));
+    const mk = (key, list) => { const v = st[key]; return { on: !!v, off: !v, value: v, cls: v ? 'on' : '', open: st.menu === key,
+      toggle: () => this.setState({ menu: this.state.menu === key ? null : key }),
+      clear: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ [key]: '', menu: null }); },
+      opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => this.setState({ [key]: o === v ? '' : o, menu: null }) })) }; };
+    const tabs = TABS.map(t => ({ label: t, n: t === 'Tất cả' ? base.length : base.filter(o => statusOf(o) === t).length, cls: t === st.tab ? 'on' : '', sel: t === st.tab ? 'true' : 'false', pick: () => this.setState({ tab: t }) }));
+    const open = o => this.setState({ menu: null, ed: o ? Object.assign({ tried: false }, o) : { id: 0, plate: '', driver: '', from: '', to: '', start: '', end: '', tried: false } });
+    const rows = filtered.map((o, i) => { const s = statusOf(o); return { stt: i + 1, code: o.code, plate: o.plate, driver: o.driver, phone: PHONE[o.driver] || '',
+      from: o.from, to: o.to, startT: tm(o.start), startD: dm(o.start), endT: tm(o.end), endD: dm(o.end), st: s, stCls: ST_CLS[s],
+      rowCls: s === 'Đã kết thúc' || s === 'Đã huỷ' ? 'done' : '',
+      canEdit: s === 'Sắp tới' || s === 'Đang hiệu lực', canStop: s === 'Đang hiệu lực', canCancel: s === 'Sắp tới',
+      edit: () => open(o), stop: () => this.setState({ conf: { kind: 'stop', o } }), cancel: () => this.setState({ conf: { kind: 'cancel', o } }) }; });
+
+    const E = st.ed; let e = { show: false };
+    if (E) {
+      const set = o => this.setState({ ed: Object.assign({}, this.state.ed, o) });
+      const running = E.id && statusOf(E) === 'Đang hiệu lực';
+      const ddm = (key, list, onPick, ph) => { const isOpen = st.menu === 'e-' + key; return { text: E[key] || ph, open: isOpen, boxCls: isOpen ? 'open' : '',
+        toggle: () => this.setState({ menu: isOpen ? null : 'e-' + key }),
+        opts: list.map(o => ({ label: o.label, on: o.v === E[key], cls: o.v === E[key] ? 'on' : '', sel: o.v === E[key] ? 'true' : 'false', pick: () => { onPick(o.v); this.setState({ menu: null }); } })) }; };
+      const others = live.filter(o => o.id !== E.id);
+      let err = '';
+      if (E.tried) {
+        if (!E.plate || !E.driver || !E.to || !E.start || !E.end) err = 'Điền đủ BKS, tài xế, tuyến tăng cường và thời gian.';
+        else if (E.end <= E.start) err = 'Thời gian kết thúc phải sau thời gian bắt đầu.';
+        else if (!E.id && E.start < NOW) err = 'Thời gian bắt đầu phải từ bây giờ trở đi.';
+      }
+      if (!err && E.plate && E.start && E.end && E.end > E.start) {
+        const c = others.find(o => o.plate === E.plate && overlap(o, E));
+        const d = others.find(o => o.driver === E.driver && overlap(o, E));
+        if (c) err = 'Xe ' + E.plate + ' đã có lệnh ' + c.code + ' sang tuyến ' + c.to + ' (' + full(c.start) + ' – ' + full(c.end) + ') trùng thời gian.';
+        else if (d) err = 'Tài xế ' + E.driver + ' đã có lệnh ' + d.code + ' trùng thời gian.';
+      }
+      const ready = E.plate && E.to && E.start && E.end && E.end > E.start;
+      e = { show: true, title: E.id ? 'Sửa lệnh ' + E.code : 'Tạo lệnh điều xe',
+        plate: Object.assign(ddm('plate', VEH.map(v => ({ v: v.plate, label: v.plate + ' · ' + v.route })), v => set({ plate: v, from: VBY[v].route, driver: VBY[v].driver, to: E.to === VBY[v].route ? '' : E.to }), 'Chọn xe'), running ? { toggle: () => {} } : {}),
+        fromTxt: E.from || '—',
+        driver: ddm('driver', DRIVERS.map(([n]) => ({ v: n, label: n })), v => set({ driver: v }), 'Chọn tài xế'), phone: E.driver ? PHONE[E.driver] : '—',
+        to: ddm('to', ROUTES.filter(r => r !== E.from).map(r => ({ v: r, label: r })), v => set({ to: v }), 'Chọn tuyến'),
+        start: E.start, end: E.end, onStart: ev => set({ start: ev.target.value }), onEnd: ev => set({ end: ev.target.value }),
+        startErr: E.tried && !E.start ? 'err' : '', endErr: E.tried && (!E.end || (E.start && E.end <= E.start)) ? 'err' : '',
+        errOn: !!err, err,
+        noteOn: !!ready && !err, note: ready ? 'Từ ' + full(E.start) + ' đến ' + full(E.end) + ', xe ' + E.plate + ' rời bảng điều chuyến tuyến ' + E.from + ' và hiện trên bảng điều chuyến tuyến ' + E.to + '. Hết thời gian, xe tự quay về tuyến ' + E.from + '.' : '',
+        saveTxt: E.id ? 'Lưu lệnh' : 'Tạo lệnh',
+        close: () => this.setState({ ed: null, menu: null }),
+        save: () => {
+          if (!E.tried) { set({ tried: true }); }
+          const bad = !E.plate || !E.driver || !E.to || !E.start || !E.end || E.end <= E.start || (!E.id && E.start < NOW) ||
+            others.some(o => (o.plate === E.plate || o.driver === E.driver) && overlap(o, E));
+          if (bad) { set({ tried: true }); return; }
+          const id = E.id || Math.max(...st.list.map(o => o.id)) + 1;
+          const item = Object.assign({}, E, { id, code: 'LĐX-' + String(id).padStart(4, '0'), cancelled: false }); delete item.tried;
+          this.setState({ list: E.id ? st.list.map(o => o.id === E.id ? item : o) : [item].concat(st.list), ed: null, menu: null });
+          flash(E.id ? 'Đã lưu lệnh ' + item.code : 'Đã tạo lệnh ' + item.code + ': ' + item.plate + ' sang tuyến ' + item.to);
+        } };
+    }
+    const C = st.conf;
+    const x = !C ? { show: false } : C.kind === 'stop'
+      ? { show: true, title: 'Kết thúc sớm lệnh ' + C.o.code + '?', body: 'Xe ' + C.o.plate + ' quay về tuyến ' + C.o.from + ' ngay bây giờ. Các vé đã đặt trên xe ở tuyến ' + C.o.to + ' cần được xếp lại sang xe khác.',
+          yesTxt: 'Kết thúc ngay', icon: 'stop_circle', btnCls: 'm-btn filled', no: () => this.setState({ conf: null }),
+          yes: () => { this.setState({ list: st.list.map(o => o.id === C.o.id ? Object.assign({}, o, { end: NOW }) : o), conf: null }); flash('Đã kết thúc lệnh ' + C.o.code + ', xe ' + C.o.plate + ' về tuyến ' + C.o.from); } }
+      : { show: true, title: 'Huỷ lệnh ' + C.o.code + '?', body: 'Xe ' + C.o.plate + ' sẽ không sang tuyến ' + C.o.to + ' (' + full(C.o.start) + ' – ' + full(C.o.end) + ') và giữ nguyên ở tuyến ' + C.o.from + '.',
+          yesTxt: 'Huỷ lệnh', icon: 'delete', btnCls: 'm-btn danger', no: () => this.setState({ conf: null }),
+          yes: () => { this.setState({ list: st.list.map(o => o.id === C.o.id ? Object.assign({}, o, { cancelled: true }) : o), conf: null }); flash('Đã huỷ lệnh ' + C.o.code); } };
+    return {
+      tabs, q: st.q, onQ: ev => this.setState({ q: ev.target.value }),
+      f: { from: mk('from', ROUTES), to: mk('to', ROUTES) }, closeMenus: () => this.setState({ menu: null }),
+      anyActive: !!(st.q || st.from || st.to), clearAll: () => this.setState({ q: '', from: '', to: '', menu: null }),
+      rows, empty: rows.length === 0, openAdd: () => open(null), e, x, toastOn: !!st.toast, toast: st.toast
+    };
+  }
+}
+
+</script>
+</body>
+</html>

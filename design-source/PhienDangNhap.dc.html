@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Phiên đăng nhập & thiết bị</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.pt-table td{white-space:nowrap}
+.pt-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.pt-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.pt-table .c{text-align:center}
+.pt-table .act{width:56px;text-align:center}
+.pt-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.dv-table td{vertical-align:middle}
+.dv-table .acc a{display:block;font:600 14px/20px var(--font-plain);color:var(--primary);text-decoration:none}
+.dv-table .acc a:hover{text-decoration:underline}
+.dv-table .acc .meta{display:block;font:500 12px/16px var(--font-plain);color:var(--on-surface)}
+.dev{display:flex;align-items:center;gap:12px}
+.dev .ico{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary)}
+.dev .ico .ms{font-size:18px}
+.dev .nm{display:block;font:400 14px/20px var(--font-plain);color:var(--on-surface)}
+.dev .meta{display:block;font:400 12px/16px var(--font-plain);color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.dv-table .tm{font-variant-numeric:tabular-nums;white-space:nowrap}
+.dv-table th.act,.dv-table td.act{width:200px;text-align:right}
+.acts{display:inline-flex;align-items:center;gap:8px}
+.b-no{height:32px;padding:0 10px;border:0;border-radius:var(--corner-full);background:none;color:var(--error);font:500 13px/18px var(--font-plain);cursor:pointer}
+.b-no:hover{background:color-mix(in srgb, var(--error-container) 45%, transparent)}
+.b-ok{height:32px;padding:0 16px;border:0;border-radius:var(--corner-full);background:var(--primary-container);color:var(--on-primary-container);font:600 13px/18px var(--font-plain);cursor:pointer}
+.b-ok:hover{background:color-mix(in srgb, var(--primary) 18%, var(--primary-container))}
+.b-no:focus-visible,.b-ok:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.bulk{display:flex;align-items:center;gap:8px;margin-left:auto}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Phiên đăng nhập & thiết bị" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <h1 class="page-title">Phiên đăng nhập &amp; thiết bị</h1>
+  <span style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: var(--corner-full); background: var(--surface-container-lowest); border: 1px solid var(--outline-variant); font: 400 13px/18px var(--font-plain); color: var(--on-surface-variant);"><span class="ms" aria-hidden="true" style="font-size: 18px;">devices</span>Mỗi tài khoản dùng tối đa <b style="color: var(--on-surface);">1 máy tính + 1 điện thoại</b></span>
+</header>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Danh sách thiết bị</h2>
+  <div class="fbar" role="search" aria-label="Lọc thiết bị">
+    <label class="fsearch"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Tên, mã nhân viên hoặc IP" aria-label="Tìm thiết bị" value="{{q}}" onInput="{{onQ}}"></label>
+    <sc-if value="{{canBulk}}" hint-placeholder-val="{{true}}"><div class="bulk"><button class="b-ok" onClick="{{approveAll}}">Duyệt tất cả ({{pendingN}})</button></div></sc-if>
+  </div>
+
+  <div class="ftabs" role="tablist" aria-label="Trạng thái thiết bị">
+    <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+      <button role="tab" class="{{t.cls}}" aria-selected="{{t.sel}}" onClick="{{t.pick}}">{{t.name}}<span class="n">{{t.n}}</span></button>
+    </sc-for>
+  </div>
+
+  <div class="scroll-x">
+    <table class="m-table dv-table">
+      <thead><tr>
+        <th>Tài khoản</th><th>Thiết bị</th><th>{{timeHead}}</th><th class="act">Tác vụ</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <tr>
+            <td class="acc"><a href="NhanVien.dc.html">{{r.name}}</a><span class="meta">{{r.code}} · {{r.role}}</span></td>
+            <td><div class="dev"><span class="ico" aria-hidden="true"><span class="ms">{{r.icon}}</span></span><span><span class="nm">{{r.browser}} · {{r.os}}</span><span class="meta">{{r.kindTxt}} · Mã {{r.dev}}… · IP gần nhất {{r.ip}}</span><sc-if value="{{r.replaceOn}}" hint-placeholder-val="{{false}}"><span class="meta" style="color: var(--warning); font-weight: 500;">Duyệt sẽ thay {{r.replaceTxt}}</span></sc-if></span></div></td>
+            <td class="tm">{{r.time}}</td>
+            <td class="act">
+              <sc-if value="{{r.pending}}" hint-placeholder-val="{{true}}"><span class="acts"><button class="b-no" onClick="{{r.reject}}">Từ chối</button><button class="b-ok" onClick="{{r.approve}}">Duyệt</button></span></sc-if>
+              <sc-if value="{{r.approved}}" hint-placeholder-val="{{false}}"><span class="acts"><button class="b-no" onClick="{{r.revoke}}">Thu hồi</button></span></sc-if>
+              <sc-if value="{{r.rejected}}" hint-placeholder-val="{{false}}"><span class="acts"><button class="b-ok" onClick="{{r.approve}}">Duyệt lại</button></span></sc-if>
+            </td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="empty-row">{{emptyText}}</div></sc-if>
+</section>
+
+<sc-if value="{{x.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="dv-x" style="max-width: 440px;">
+      <h2 id="dv-x">Thu hồi thiết bị?</h2>
+      <p style="margin: 0; color: var(--on-surface-variant); font: 400 14px/20px var(--font-plain);"><b style="color: var(--on-surface);">{{x.name}}</b> sẽ bị đăng xuất khỏi {{x.device}}. Lần đăng nhập sau trên thiết bị này cần được duyệt lại.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="m-btn ghost" onClick="{{x.no}}">Không</button>
+        <button class="m-btn danger" onClick="{{x.yes}}">Thu hồi</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}<sc-if value="{{undoOn}}" hint-placeholder-val="{{false}}"><button onClick="{{undo}}" style="margin-left: 8px; border: 0; background: none; color: var(--inverse-primary); font: 600 13px/18px var(--font-plain); cursor: pointer; pointer-events: auto;">Hoàn tác</button></sc-if></div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+
+const INIT = [
+  ['Nguyễn Hữu Đức', '01668', 'Điều hành', 'Chrome', 'Windows', 'adae8495', '113.190.28.145', '12:10:18 3/12/2026', 'pending'],
+  ['Trần Thị Mai Hương', '01542', 'Tổng đài', 'Edge', 'Windows', '7f3c21b9', '14.232.71.20', '11:58:40 3/12/2026', 'pending'],
+  ['Phạm Thanh Bình', '02031', 'Lái xe', 'Safari', 'iOS', 'c91d07ee', '27.72.104.9', '11:42:05 3/12/2026', 'pending'],
+  ['Vũ Thị Hạnh', '01377', 'Kế toán', 'Chrome', 'macOS', '5b8e44a0', '171.224.180.33', '10:15:27 3/12/2026', 'pending'],
+  ['Nguyễn Thị Lan', '01560', 'Tổng đài', 'Chrome', 'Windows', 'e204fa61', '113.190.28.145', '08:02:11 3/12/2026', 'approved'],
+  ['Nguyễn Hữu Đức', '01668', 'Điều hành', 'Chrome', 'Windows', '41c0d2aa', '113.190.30.12', '07:58:20 1/12/2026', 'approved'],
+  ['Phạm Minh Tuấn', '01402', 'Điều hành', 'Chrome', 'Windows', '9a1b3c77', '42.114.36.201', '07:45:59 3/12/2026', 'approved'],
+  ['Đỗ Văn Khánh', '01418', 'Điều hành', 'Chrome', 'Android', '3e6d90f2', '116.96.45.12', '19:21:03 2/12/2026', 'approved'],
+  ['Phạm Văn Vũ', '02044', 'Lái xe', 'Chrome', 'Android', 'b7c2e815', '27.67.190.88', '05:30:42 2/12/2026', 'approved'],
+  ['Hoàng Thị Ngọc', '01391', 'Kế toán', 'Firefox', 'Windows', '0d4f6a2c', '14.162.9.77', '14:12:36 1/12/2026', 'approved'],
+  ['Lê Thu Trang', '01577', 'Tổng đài', 'Chrome', 'Windows', '6c90ab13', '103.199.4.50', '22:48:09 30/11/2026', 'rejected']
+].map(([name, code, role, browser, os, dev, ip, time, status], i) => ({ id: i + 1, name, code, role, browser, os, dev, ip, time, status }));
+const TABS = [['pending', 'Chờ duyệt', 'Yêu cầu lúc'], ['approved', 'Đã duyệt', 'Duyệt lúc'], ['rejected', 'Đã từ chối', 'Từ chối lúc']];
+const ICON = { iOS: 'smartphone', Android: 'smartphone' };
+const NOW = '14:36:12 3/12/2026';
+const kindOf = v => (v.os === 'iOS' || v.os === 'Android') ? 'mobile' : 'web';
+const KIND = { web: 'Máy tính', mobile: 'Điện thoại' };
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { list: INIT, tab: 'pending', q: '', revoke: null, toast: '', prev: null }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const flash = (msg, prev) => { clearTimeout(this.tt); this.setState({ toast: msg, prev: prev || null }); this.tt = setTimeout(() => this.setState({ toast: '', prev: null }), 4000); };
+    const setStatus = (ids, status) => st.list.map(v => ids.indexOf(v.id) >= 0 ? Object.assign({}, v, { status, time: NOW }) : v);
+    const oldOf = v => st.list.find(o => o.id !== v.id && o.status === 'approved' && o.code === v.code && kindOf(o) === kindOf(v));
+    const approveIds = ids => { const olds = ids.map(i => oldOf(st.list.find(v => v.id === i))).filter(Boolean).map(o => o.id);
+      return st.list.map(v => ids.indexOf(v.id) >= 0 ? Object.assign({}, v, { status: 'approved', time: NOW }) : olds.indexOf(v.id) >= 0 ? Object.assign({}, v, { status: 'rejected', time: NOW, replaced: true }) : v); };
+    const q = st.q.trim().toLowerCase();
+    const match = v => !q || (v.name + ' ' + v.code + ' ' + v.ip).toLowerCase().indexOf(q) >= 0;
+    const tab = TABS.find(t => t[0] === st.tab);
+    const rows = st.list.filter(v => v.status === st.tab && match(v)).map(v => ({
+      name: v.name, code: v.code, role: v.role, browser: v.browser, os: v.os, dev: v.dev, ip: v.ip, time: v.time,
+      icon: ICON[v.os] || 'computer', kindTxt: KIND[kindOf(v)] + (v.replaced ? ' · đã bị thay bằng thiết bị mới' : ''),
+      replaceOn: v.status !== 'approved' && !!oldOf(v), replaceTxt: oldOf(v) ? KIND[kindOf(v)].toLowerCase() + ' đang dùng (' + oldOf(v).browser + ' · ' + oldOf(v).os + ')' : '',
+      pending: v.status === 'pending', approved: v.status === 'approved', rejected: v.status === 'rejected',
+      approve: () => { const before = st.list, o = oldOf(v); this.setState({ list: approveIds([v.id]) }); flash('Đã duyệt thiết bị của ' + v.name + (o ? ', thu hồi ' + KIND[kindOf(o)].toLowerCase() + ' cũ' : ''), before); },
+      reject: () => { const before = st.list; this.setState({ list: setStatus([v.id], 'rejected') }); flash('Đã từ chối thiết bị của ' + v.name, before); },
+      revoke: () => this.setState({ revoke: v })
+    }));
+    const pend = st.list.filter(v => v.status === 'pending' && match(v));
+    const rv = st.revoke;
+    return {
+      q: st.q, onQ: e => this.setState({ q: e.target.value }),
+      tabs: TABS.map(([k, n]) => ({ name: n, n: st.list.filter(v => v.status === k && match(v)).length, cls: k === st.tab ? 'on' : '', sel: k === st.tab ? 'true' : 'false', pick: () => this.setState({ tab: k }) })),
+      timeHead: tab[2], rows, empty: rows.length === 0,
+      emptyText: q ? 'Không có thiết bị nào khớp tìm kiếm.' : st.tab === 'pending' ? 'Không có yêu cầu đăng nhập nào đang chờ duyệt.' : 'Chưa có thiết bị nào.',
+      canBulk: st.tab === 'pending' && pend.length > 1, pendingN: pend.length,
+      approveAll: () => { const before = st.list; this.setState({ list: approveIds(pend.map(v => v.id)) }); flash('Đã duyệt ' + pend.length + ' thiết bị', before); },
+      x: rv ? { show: true, name: rv.name, device: rv.browser + ' · ' + rv.os,
+        no: () => this.setState({ revoke: null }),
+        yes: () => { this.setState({ list: setStatus([rv.id], 'rejected'), revoke: null }); flash('Đã thu hồi thiết bị của ' + rv.name); } } : { show: false },
+      toastOn: !!st.toast, toast: st.toast, undoOn: !!st.prev,
+      undo: () => { clearTimeout(this.tt); this.setState({ list: st.prev, toast: '', prev: null }); }
+    };
+  }
+}
+
+</script>
+</body>
+</html>

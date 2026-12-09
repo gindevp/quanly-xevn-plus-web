@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Form đặt hợp đồng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.pay{display:flex;align-items:center;gap:12px;width:100%;height:48px;padding:0 16px;border:1px solid var(--outline-variant);border-radius:var(--corner-large);background:var(--surface-container-lowest);font:500 14px/20px var(--font-plain);color:var(--on-surface);cursor:pointer;text-align:left}
+.pay .ms{color:var(--on-surface-variant)}
+.pay.on{border-color:transparent;background:var(--primary-container);color:var(--on-primary-container)}
+.pay.on .ms{color:var(--on-primary-container)}
+.pay:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.opt{display:flex;align-items:flex-start;gap:12px;padding:14px 16px;border-radius:var(--corner-large);background:var(--surface-container-low);cursor:pointer}
+.opt input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--primary)}
+.opt b{display:block;font:500 14px/20px var(--font-plain)}
+.opt span{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.stepper{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 4px;border-radius:var(--corner-full);background:var(--surface-container-low)}
+.stepper button{display:grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:var(--surface-container-lowest);color:var(--on-surface);cursor:pointer}
+.stepper output{min-width:32px;text-align:center;font:600 14px/20px var(--font-plain);font-variant-numeric:tabular-nums}
+.sec{margin:0;font:600 12px/16px var(--font-plain);letter-spacing:.5px;color:var(--on-surface-variant)}
+.req{color:var(--error)}
+.money{display:flex;justify-content:space-between;font:400 13px/20px var(--font-plain);color:var(--on-surface-variant)}
+.money b{color:var(--on-surface);font-weight:600;font-variant-numeric:tabular-nums}
+
+</style>
+</helmet>
+
+<div style="width: 1100px; height: 780px; box-sizing: border-box; padding: 20px; display: flex; align-items: flex-start; justify-content: center; background: rgb(from var(--scrim) r g b / .32); font-family: var(--font-plain); color: var(--on-surface);">
+<section role="dialog" aria-modal="true" aria-labelledby="dlg-t" style="width: 1060px; box-sizing: border-box; border-radius: var(--corner-extra-large); background: var(--surface-container-lowest); box-shadow: var(--elevation-3); display: flex; flex-direction: column;">
+  <div style="display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 16px;">
+    <div style="flex: 1; display: flex; flex-direction: column; gap: 8px;">
+      <h2 id="dlg-t" style="margin: 0; font: 600 22px/28px var(--font-plain);">Đặt vé · Khung 17:00</h2>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+        <span class="m-status" style="background: var(--surface-container-low); color: var(--on-surface-variant);">NĐ - BC</span>
+        <span class="m-status" style="background: var(--surface-container-low); color: var(--on-surface-variant);">20/11/2026 · 17:00</span>
+        <span class="m-status" style="background: var(--surface-container-low); color: var(--on-surface-variant);">Còn 11 chỗ</span>
+      </div>
+    </div>
+    <span style="display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: var(--corner-full); background: var(--tertiary-container); color: var(--on-tertiary-container); font: 600 13px/20px var(--font-plain); font-variant-numeric: tabular-nums;"><span class="ms" aria-hidden="true" style="font-size: 18px;">timer</span>Thời gian còn lại 05:01</span>
+    <a class="m-row-del" href="DatHopDong.dc.html" aria-label="Đóng"><span class="ms" aria-hidden="true">close</span></a>
+  </div>
+
+  <div style="display: flex; gap: 24px; padding: 0 24px 24px;">
+    <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 20px;">
+      <div style="display: flex; gap: 16px; align-items: flex-end;">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font: 500 14px/20px var(--font-plain);">Số khách</span>
+          <div class="stepper"><button aria-label="Bớt khách" onClick="{{dec}}"><span class="ms" aria-hidden="true">remove</span></button><output aria-live="polite">{{n}}</output><button aria-label="Thêm khách" onClick="{{inc}}"><span class="ms" aria-hidden="true">add</span></button></div>
+        </div>
+        <div class="m-field" style="min-width: 0;">
+          <label for="f-src">Nguồn khách</label>
+          <div class="box"><input id="f-src" value="Tổng đài X.E"><span class="ms" aria-hidden="true">expand_more</span></div>
+        </div>
+      </div>
+      <div class="m-subtabs" role="tablist" aria-label="Khách trong vé">
+        <sc-for list="{{guests}}" as="g" hint-placeholder-count="1">
+          <button role="tab" class="{{g.cls}}" onClick="{{g.pick}}">{{g.label}}</button>
+        </sc-for>
+      </div>
+      <h3 class="sec">THÔNG TIN KHÁCH HÀNG</h3>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px;">
+        <div class="m-field" style="min-width: 0;"><label for="f-sdt">Số điện thoại <span class="req">*</span></label><div class="box"><input id="f-sdt" placeholder="09xx xxx xxx"></div></div>
+        <div class="m-field" style="min-width: 0;"><label for="f-ten">Tên khách <span class="req">*</span></label><div class="box"><input id="f-ten" placeholder="Họ và tên"></div></div>
+        <div class="m-field" style="min-width: 0;"><label for="f-ns">Năm sinh <span class="req">*</span></label><div class="box"><input id="f-ns" placeholder="VD: 1995"></div></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+        <div class="m-field" style="min-width: 0;"><label for="f-don">Điểm đón <span class="req">*</span></label><div class="box"><span class="ms" aria-hidden="true">trip_origin</span><input id="f-don" placeholder="Nhập hoặc chọn điểm đón"></div></div>
+        <div class="m-field" style="min-width: 0;"><label for="f-tra">Điểm trả <span class="req">*</span></label><div class="box"><span class="ms" aria-hidden="true">location_on</span><input id="f-tra" placeholder="Nhập hoặc chọn điểm trả"></div></div>
+        <div class="m-field" style="min-width: 0;"><label for="f-pt">Phụ thu</label><div class="box"><input id="f-pt" value="0"><span class="unit">đ</span></div></div>
+        <div class="m-field" style="min-width: 0;"><label for="f-gc">Ghi chú</label><div class="box"><input id="f-gc" placeholder="Nhập ghi chú"></div></div>
+      </div>
+      <h3 class="sec">TUỲ CHỌN</h3>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+        <label class="opt"><input type="checkbox"><div><b>Đi cùng trẻ em</b><span>Trẻ em dưới 5 tuổi không tính ghế</span></div></label>
+        <label class="opt"><input type="checkbox"><div><b>Vé đặt hộ</b><span>Thêm thông tin người đặt</span></div></label>
+      </div>
+    </div>
+
+    <div style="flex: 0 0 300px; display: flex; flex-direction: column; gap: 12px; padding-left: 24px; border-left: 1px solid var(--surface-container-high);">
+      <h3 class="sec">PHƯƠNG THỨC THANH TOÁN</h3>
+      <div role="radiogroup" aria-label="Phương thức thanh toán" style="display: flex; flex-direction: column; gap: 8px;">
+        <sc-for list="{{pays}}" as="p" hint-placeholder-count="4">
+          <button class="pay {{p.cls}}" role="radio" aria-checked="{{p.sel}}" onClick="{{p.pick}}"><span class="ms" aria-hidden="true">{{p.icon}}</span>{{p.label}}</button>
+        </sc-for>
+      </div>
+      <h3 class="sec" style="margin-top: 8px;">CHI TIẾT THANH TOÁN</h3>
+      <div style="display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: var(--corner-large); background: var(--surface-container-low);">
+        <div class="money">Giá vé × {{n}}<b>{{ticket}}</b></div>
+        <div class="money">Phụ thu<b>-</b></div>
+        <div class="money" style="padding-top: 8px; border-top: 1px solid var(--outline-variant); align-items: baseline;">Tổng thanh toán<b style="font-size: 22px; line-height: 28px; color: var(--primary);">{{ticket}}</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--surface-container-high);">
+    <a class="m-btn ghost" href="DatHopDong.dc.html" style="text-decoration: none;">Quay lại</a>
+    <button class="m-btn filled"><span class="ms" aria-hidden="true">confirmation_number</span>Tạo vé</button>
+  </div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1100,"height":780}}'>
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { n: 1, g: 0, pay: 0 }; }
+  renderVals() {
+    const n = this.state.n;
+    const pays = [['receipt','Lái xe thu tiền mặt'],['account_balance','Chuyển khoản'],['storefront','Đại lý đã thu'],['home_work','Văn phòng đã thu']];
+    const guests = []; for (let i = 0; i < n; i++) guests.push({ label: 'Khách ' + (i + 1), cls: i === this.state.g ? 'on' : '', pick: () => this.setState({ g: i }) });
+    return {
+      n, guests,
+      inc: () => this.setState({ n: Math.min(11, n + 1) }),
+      dec: () => this.setState({ n: Math.max(1, n - 1), g: 0 }),
+      ticket: (160000 * n).toLocaleString('vi-VN').replace(/,/g, '.') + 'đ',
+      pays: pays.map((p, i) => ({ icon: p[0], label: p[1], cls: i === this.state.pay ? 'on' : '', sel: i === this.state.pay ? 'true' : 'false', pick: () => this.setState({ pay: i }) }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

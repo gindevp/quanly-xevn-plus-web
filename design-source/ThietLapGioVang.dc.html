@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Thiết lập giờ vàng</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.pt-table td{white-space:nowrap}
+.pt-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.pt-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.pt-table .c{text-align:center}
+.pt-table .act{width:56px;text-align:center}
+.pt-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.gv-table td{white-space:nowrap}
+.gv-table .nm{font-weight:600;color:var(--on-surface);white-space:normal;min-width:200px;max-width:280px}
+.gv-table .gps{font-variant-numeric:tabular-nums;color:var(--on-surface-variant);font-size:12px}
+.gv-table .fee{font-variant-numeric:tabular-nums;text-align:right}
+.gv-table .act{width:88px}
+.gv-table .rule{color:var(--on-surface-variant);white-space:normal;max-width:220px}
+.icon-btn.del:hover{background:color-mix(in srgb, var(--error-container) 50%, transparent);color:var(--error)}
+.dlg.big{max-width:880px;max-height:calc(100vh - 48px);overflow-y:auto;gap:16px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}
+.span4{grid-column:span 4}
+.map{position:relative;height:220px;border-radius:var(--corner-large);overflow:hidden;cursor:crosshair;border:1px solid var(--outline-variant);
+  background:
+    linear-gradient(90deg, transparent 31%, var(--surface-container-high) 31%, var(--surface-container-high) 33%, transparent 33%),
+    linear-gradient(0deg, transparent 46%, var(--surface-container-high) 46%, var(--surface-container-high) 49%, transparent 49%),
+    linear-gradient(90deg, transparent 72%, var(--surface-container-high) 72%, var(--surface-container-high) 73.5%, transparent 73.5%),
+    linear-gradient(0deg, transparent 18%, var(--surface-container) 18%, var(--surface-container) 19.5%, transparent 19.5%),
+    linear-gradient(0deg, transparent 78%, var(--surface-container) 78%, var(--surface-container) 79.5%, transparent 79.5%),
+    linear-gradient(135deg, var(--surface-container-low), var(--surface-container-lowest))}
+.map .lake{position:absolute;left:76%;top:22%;width:14%;height:48%;border-radius:45% 55% 50% 50%;background:color-mix(in srgb, var(--primary-container) 55%, var(--surface-container-lowest))}
+.map .park{position:absolute;left:8%;top:58%;width:16%;height:26%;border-radius:var(--corner-medium);background:color-mix(in srgb, var(--success-container) 45%, var(--surface-container-lowest))}
+.map .pin{position:absolute;transform:translate(-50%,-100%);color:var(--error);pointer-events:none}
+.map .pin .ms{font-size:36px;font-variation-settings:'FILL' 1;filter:drop-shadow(0 2px 2px rgb(0 0 0 / .25))}
+.map .tip{position:absolute;left:12px;bottom:10px;padding:4px 10px;border-radius:var(--corner-full);background:var(--surface-container-lowest);box-shadow:var(--elevation-1);font:500 12px/16px var(--font-plain);color:var(--on-surface-variant);pointer-events:none}
+.sec{margin:4px 0 -4px;font:600 12px/16px var(--font-plain);letter-spacing:.4px;text-transform:uppercase;color:var(--on-surface-variant)}
+.days{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}
+.day{min-width:40px;height:32px;padding:0 10px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer}
+.day.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container);font-weight:600}
+.day:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box input[type=date]{font-variant-numeric:tabular-nums}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.dlg .muted{display:flex;align-items:center;height:36px;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.trange{display:flex;align-items:center;gap:8px}
+.trange .dd{flex:1}
+
+.gv-table td{white-space:nowrap;vertical-align:top;padding-top:12px;padding-bottom:12px}
+.gv-table .nm{font-weight:600;color:var(--on-surface);white-space:normal;min-width:180px;max-width:220px}
+.gv-table .wrap{white-space:normal;max-width:220px;color:var(--on-surface)}
+.gv-table .sub2{display:block;font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.gv-table .disc{font-weight:600;color:var(--tertiary)}
+.gv-table tr.off td:not(.keep){opacity:.5}
+.gtag{display:inline-flex;align-items:center;gap:4px;font-weight:600;color:var(--tertiary)}
+.gtag .ms{font-size:16px;font-variation-settings:'FILL' 1}
+.sw{position:relative;width:40px;height:24px;border:0;border-radius:var(--corner-full);background:var(--surface-container-highest);cursor:pointer;flex:none}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--outline);transition:left .15s,background .15s}
+.sw.on{background:var(--primary)}
+.sw.on::after{left:20px;background:var(--on-primary)}
+.sw:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.chips2{display:flex;flex-wrap:wrap;gap:6px;min-height:36px;align-items:center}
+.chips2 .day{min-width:56px;font-variant-numeric:tabular-nums}
+.chips2 .lnk{height:32px;padding:0 8px;border:0;background:none;color:var(--primary);font:500 12px/16px var(--font-plain);cursor:pointer}
+.segm{display:inline-flex;padding:3px;gap:2px;border-radius:var(--corner-full);background:var(--surface-container-low)}
+.segm button{height:30px;padding:0 14px;border:0;border-radius:var(--corner-full);background:none;color:var(--on-surface-variant);font:500 13px/18px var(--font-plain);cursor:pointer}
+.segm button.on{background:var(--secondary-container);color:var(--on-secondary-container);font-weight:600}
+.stepper{display:inline-flex;align-items:center;height:36px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest)}
+.stepper button{width:36px;height:34px;border:0;background:none;color:var(--on-surface);cursor:pointer;display:grid;place-items:center}
+.stepper button:disabled{color:var(--outline-variant);cursor:default}
+.stepper > span{min-width:44px;text-align:center;font:600 14px/20px var(--font-plain);font-variant-numeric:tabular-nums}
+.preview{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:var(--corner-medium);background:color-mix(in srgb, var(--warning-container) 30%, var(--surface-container-lowest));border:1px solid var(--warning);font:400 13px/18px var(--font-plain);color:var(--on-surface)}
+.preview .ms{color:var(--tertiary);font-variation-settings:'FILL' 1}
+.preview s{color:var(--on-surface-variant)}
+.preview b{color:var(--tertiary);font-size:15px}
+.runbar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--corner-small);background:color-mix(in srgb, var(--warning-container) 30%, var(--surface-container-lowest));border:1px solid var(--warning);font:400 13px/18px var(--font-plain);color:var(--on-surface)}
+.runbar .ms{font-size:18px;color:var(--tertiary);font-variation-settings:'FILL' 1}
+.runbar b{font-weight:600}
+.runbar.none{background:var(--surface-container-low);border-color:var(--outline-variant)}
+.runbar.none .ms{color:var(--on-surface-variant);font-variation-settings:'FILL' 0}
+.dlg .row-inline{display:flex;align-items:center;gap:10px}
+.dlg .row-inline .box{flex:1}
+.dlg .m-field .box input[type=date]{min-width:0}
+
+.gv-table .rt{font-weight:600;color:var(--on-surface)}
+.gv-table .muted{color:var(--on-surface-variant)}
+.sumbar{display:flex;align-items:center;gap:8px;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.sumbar b{color:var(--on-surface);font-weight:600}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Thiết lập giờ vàng" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <div><h1 class="page-title">Thiết lập giờ vàng</h1>
+  <p class="sumbar" style="margin: 2px 0 0;">Mỗi tuyến có 1 cấu hình vé vàng, áp dụng hằng ngày. Đang bật <b>{{onCount}}/{{total}}</b> tuyến.</p></div>
+</header>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Cấu hình vé vàng theo tuyến</h2>
+  <div class="scroll-x">
+    <table class="m-table gv-table">
+      <thead><tr><th class="stt">STT</th><th>Tuyến</th><th>Lộ trình áp dụng</th><th>Khung giờ</th><th>Mức giảm</th><th class="r">Vé vàng / khung</th><th>Bật</th><th class="act">Tác vụ</th></tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+          <tr class="{{r.rowCls}}">
+            <td class="stt">{{r.stt}}</td>
+            <td class="nm"><span class="gtag"><span class="ms" aria-hidden="true">confirmation_number</span>Tuyến {{r.route}}</span></td>
+            <td class="wrap">{{r.lots}}</td>
+            <td class="wrap">{{r.slots}}</td>
+            <td><span class="disc">{{r.discTxt}}</span><span class="sub2">{{r.discSub}}</span></td>
+            <td class="r">{{r.qty}}<span class="sub2">{{r.qtySub}}</span></td>
+            <td class="keep"><button class="{{r.swCls}}" role="switch" aria-checked="{{r.onAttr}}" aria-label="Bật vé vàng tuyến {{r.route}}" onClick="{{r.toggle}}"></button></td>
+            <td class="act keep"><button class="icon-btn" title="Sửa cấu hình" aria-label="Sửa cấu hình tuyến {{r.route}}" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">edit</span></button></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<sc-if value="{{e.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg big" role="dialog" aria-modal="true" aria-labelledby="gv-t">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <h2 id="gv-t" style="flex: 1;">Vé vàng tuyến {{e.route}}</h2>
+        <span style="font: 500 13px/18px var(--font-plain); color: var(--on-surface-variant);">Bật cho tuyến</span>
+        <button class="{{e.swCls}}" role="switch" aria-checked="{{e.onAttr}}" aria-label="Bật vé vàng cho tuyến" onClick="{{e.toggleOn}}"></button>
+        <button class="m-row-del" aria-label="Đóng" onClick="{{e.close}}"><span class="ms" aria-hidden="true">close</span></button>
+      </div>
+      <div class="g4">
+        <div class="m-field span4 {{e.lotErr}}"><label>Lộ trình áp dụng</label>
+          <div class="chips2" role="group" aria-label="Chọn lộ trình"><sc-for list="{{e.lots}}" as="o" hint-placeholder-count="6"><button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.toggle}}">{{o.label}}</button></sc-for><button class="lnk" onClick="{{e.allLots}}">Chọn tất cả</button></div>
+          <sc-if value="{{e.lotMsgOn}}" hint-placeholder-val="{{false}}"><span class="sup" style="color: var(--error);">Chọn ít nhất 1 lộ trình</span></sc-if>
+        </div>
+        <div class="m-field span4"><label>Khung giờ áp dụng</label>
+          <div class="chips2" role="group" aria-label="Chọn khung giờ"><sc-for list="{{e.slots}}" as="o" hint-placeholder-count="12"><button class="{{o.cls}}" aria-pressed="{{o.pressed}}" onClick="{{o.toggle}}">{{o.label}}</button></sc-for></div>
+          <sc-if value="{{e.slotMsgOn}}" hint-placeholder-val="{{false}}"><span class="sup" style="color: var(--error);">Chọn ít nhất 1 khung giờ</span></sc-if>
+        </div>
+        <div class="m-field span2 {{e.discErr}}"><label>Mức giảm</label>
+          <div class="row-inline"><div class="segm" role="radiogroup" aria-label="Kiểu giảm giá"><sc-for list="{{e.types}}" as="t" hint-placeholder-count="2"><button role="radio" class="{{t.cls}}" aria-checked="{{t.sel}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div>
+          <div class="box"><input inputmode="numeric" value="{{e.disc}}" onInput="{{e.onDisc}}" placeholder="0" aria-label="Mức giảm" style="text-align: right;"><span style="color: var(--on-surface-variant);">{{e.unit}}</span></div></div>
+          <sc-if value="{{e.discMsgOn}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.discMsg}}</span></sc-if>
+        </div>
+        <div class="m-field span2"><label>Số vé vàng mỗi khung giờ</label>
+          <div class="row-inline"><div class="stepper"><button aria-label="Giảm" disabled="{{e.qtyMin}}" onClick="{{e.dec}}"><span class="ms" aria-hidden="true">remove</span></button><span>{{e.qty}}</span><button aria-label="Tăng" disabled="{{e.qtyMax}}" onClick="{{e.inc}}"><span class="ms" aria-hidden="true">add</span></button></div><span style="font: 400 12px/16px var(--font-plain); color: var(--on-surface-variant);">Dồn hết vào xe chạy đầu tiên của khung giờ, khách đặt trước được ưu tiên</span></div>
+        </div>
+        <div class="preview span4"><span class="ms" aria-hidden="true">confirmation_number</span><span>{{e.preview}}</span></div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+        <button class="m-btn ghost" onClick="{{e.close}}">Huỷ</button>
+        <button class="m-btn filled" onClick="{{e.save}}"><span class="ms" aria-hidden="true">check</span>Lưu cấu hình</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}</div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+
+const ABBR = { 'Nam Định': 'NĐ', 'Thái Bình': 'TB', 'Ninh Bình': 'NB', 'Việt Trì': 'VT', 'Phú Thọ': 'PT', 'Yên Bái': 'YB' };
+const ROUTES = Object.fromEntries(Object.entries(ABBR).map(([r, a]) => [r, [a + ' - BC', a + ' - HĐ', a + ' - GA', 'BC - ' + a, 'HĐ - ' + a, 'GA - ' + a]]));
+const SLOTS = ['05:00', '06:00', '07:00', '07:30', '08:00', '09:00', '10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00', '20:00', '21:00'];
+const DAYS = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+const C = (route, lots, slots, type, val, qty, days, on) => ({ route, lots, slots, type, val, qty, days, on });
+const INIT = [
+  C('Nam Định', ROUTES['Nam Định'].slice(), ['05:00', '06:00', '13:00', '17:00'], 'amt', 40000, 2, DAYS.slice(), true),
+  C('Thái Bình', ['TB - GA', 'TB - HĐ', 'GA - TB'], ['05:00', '14:00'], 'pct', 20, 3, DAYS.slice(), true),
+  C('Ninh Bình', ['NB - GA'], ['06:00', '12:00'], 'amt', 30000, 2, ['T2', 'T3', 'T4', 'T5', 'T6'], true),
+  C('Việt Trì', ROUTES['Việt Trì'].slice(), ['05:00'], 'amt', 30000, 2, DAYS.slice(), false),
+  C('Phú Thọ', [], [], 'amt', 0, 2, DAYS.slice(), false),
+  C('Yên Bái', ROUTES['Yên Bái'].slice(), ['05:00', '13:00'], 'pct', 15, 2, DAYS.slice(), true)
+];
+const money = n => Number(n).toLocaleString('vi-VN') + 'đ';
+const discOf = (t, v) => t === 'pct' ? 'Giảm ' + v + '%' : 'Giảm ' + money(v);
+const daysTxt = d => d.length === 7 ? 'Hằng ngày' : d.length === 5 && d.indexOf('T7') < 0 && d.indexOf('CN') < 0 ? 'Ngày thường (T2–T6)' : d.join(', ');
+const ready = c => c.lots.length && c.slots.length && c.val;
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { list: INIT, ed: null, toast: '' }; }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const flash = m => { clearTimeout(this.tt); this.setState({ toast: m }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); };
+    const open = c => this.setState({ ed: Object.assign({ tried: false }, JSON.parse(JSON.stringify(c))) });
+    const rows = st.list.map((c, i) => { const ok = ready(c); return { stt: i + 1, route: c.route,
+      lots: !c.lots.length ? 'Chưa cấu hình' : c.lots.length === ROUTES[c.route].length ? 'Tất cả lộ trình' : c.lots.join(', '),
+      slots: c.slots.length ? c.slots.join(', ') : '—', discTxt: c.val ? discOf(c.type, c.val) : '—', discSub: c.val ? 'mỗi vé' : '',
+      qty: ok ? c.qty : '—', qtySub: ok ? 'xe đầu khung' : '', daysTxt: daysTxt(c.days),
+      rowCls: c.on ? '' : 'off', swCls: 'sw' + (c.on ? ' on' : ''), onAttr: c.on ? 'true' : 'false',
+      toggle: () => {
+        if (!c.on && !ok) { open(Object.assign({}, c, { on: true })); return; }
+        this.setState({ list: st.list.map(x => x.route === c.route ? Object.assign({}, x, { on: !x.on }) : x) });
+        flash((c.on ? 'Đã tắt' : 'Đã bật') + ' vé vàng tuyến ' + c.route);
+      },
+      edit: () => open(c) }; });
+
+    const E = st.ed; let e = { show: false };
+    if (E) {
+      const set = o => this.setState({ ed: Object.assign({}, this.state.ed, o) });
+      const togg = (key, v, order) => { const has = E[key].indexOf(v) >= 0; set({ [key]: order.filter(x => has ? (x !== v && E[key].indexOf(x) >= 0) : (x === v || E[key].indexOf(x) >= 0)) }); };
+      const discMsg = !E.val ? 'Nhập mức giảm' : E.type === 'pct' && E.val >= 100 ? 'Phần trăm giảm phải nhỏ hơn 100' : '';
+      const lotBad = !E.lots.length, slotBad = !E.slots.length, dayBad = false;
+      const strict = E.on;
+      const show = b => !!(E.tried && b);
+      e = { show: true, route: E.route, swCls: 'sw' + (E.on ? ' on' : ''), onAttr: E.on ? 'true' : 'false', toggleOn: () => set({ on: !E.on }),
+        disc: E.val ? (E.type === 'amt' ? Number(E.val).toLocaleString('vi-VN') : String(E.val)) : '', unit: E.type === 'amt' ? 'đ' : '%',
+        onDisc: ev => set({ val: parseInt(String(ev.target.value).replace(/\D/g, ''), 10) || 0 }),
+        discErr: show(discMsg) ? 'err' : '', discMsgOn: show(discMsg), discMsg,
+        lots: ROUTES[E.route].map(l => { const on = E.lots.indexOf(l) >= 0; return { label: l, cls: 'day' + (on ? ' on' : ''), pressed: on ? 'true' : 'false', toggle: () => togg('lots', l, ROUTES[E.route]) }; }),
+        allLots: () => set({ lots: ROUTES[E.route].slice() }), lotErr: show(lotBad) ? 'err' : '', lotMsgOn: show(lotBad),
+        slots: SLOTS.map(s => { const on = E.slots.indexOf(s) >= 0; return { label: s, cls: 'day' + (on ? ' on' : ''), pressed: on ? 'true' : 'false', toggle: () => togg('slots', s, SLOTS) }; }),
+        slotMsgOn: show(slotBad),
+        types: [['amt', 'Số tiền'], ['pct', 'Phần trăm']].map(([k, l]) => ({ label: l, cls: k === E.type ? 'on' : '', sel: k === E.type ? 'true' : 'false', pick: () => set({ type: k, val: 0 }) })),
+        qty: E.qty, qtyMin: E.qty <= 1, qtyMax: E.qty >= 11, inc: () => set({ qty: Math.min(11, E.qty + 1) }), dec: () => set({ qty: Math.max(1, E.qty - 1) }),
+        days: DAYS.map(d => { const on = E.days.indexOf(d) >= 0; return { label: d, cls: 'day' + (on ? ' on' : ''), pressed: on ? 'true' : 'false', toggle: () => togg('days', d, DAYS) }; }),
+        dayMsgOn: show(dayBad),
+        preview: (E.on ? 'Đang bật · ' : 'Đang tắt · ') + (E.val ? discOf(E.type, E.val).toLowerCase() : 'chưa nhập mức giảm') + '/vé · ' + E.qty + ' vé mỗi khung giờ, dồn vào xe đầu tiên · áp dụng hằng ngày',
+        close: () => this.setState({ ed: null }),
+        save: () => {
+          if (discMsg || lotBad || slotBad || dayBad) { set({ tried: true }); return; }
+          const item = { route: E.route, lots: E.lots, slots: E.slots, type: E.type, val: E.val, qty: E.qty, days: E.days, on: E.on };
+          this.setState({ list: st.list.map(c => c.route === E.route ? item : c), ed: null });
+          flash('Đã lưu cấu hình vé vàng tuyến ' + E.route + (E.on ? ' (đang bật)' : ' (đang tắt)'));
+        } };
+    }
+    return { rows, onCount: st.list.filter(c => c.on).length, total: st.list.length, e, toastOn: !!st.toast, toast: st.toast };
+  }
+}
+
+</script>
+</body>
+</html>

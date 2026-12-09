@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Danh sách nhân viên</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>
+body{margin:0}
+a{color:var(--primary)}a:hover{color:var(--on-primary-container)}
+
+.hd-table td.nw{white-space:nowrap}
+.hd-table td.wide{min-width:220px;max-width:300px;white-space:normal}
+.hd-table .code{font-weight:600;color:var(--primary);text-decoration:none;font-variant-numeric:tabular-nums}
+.hd-table tbody tr:hover td{background:var(--surface-container-low)}
+.pt{display:flex;align-items:flex-start;gap:4px;font:400 12px/16px var(--font-plain);color:var(--on-surface)}
+.pt .ms{font-size:14px;color:var(--on-surface-variant);margin-top:1px}
+.fbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fsearch{display:flex;align-items:center;gap:8px;flex:1 1 300px;max-width:380px;height:36px;padding:0 12px;border-radius:var(--corner-full);background:var(--surface-container-low);color:var(--on-surface-variant)}
+.fsearch:focus-within{box-shadow:inset 0 0 0 2px var(--primary);background:var(--surface-container-lowest)}
+.fsearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:400 13px/20px var(--font-plain);color:var(--on-surface)}
+.fsearch .ms{font-size:20px}
+.fwrap{position:relative}
+.fchip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:1px solid var(--outline-variant);border-radius:var(--corner-small);background:var(--surface-container-lowest);color:var(--on-surface);font:500 13px/18px var(--font-plain);cursor:pointer;white-space:nowrap}
+.fchip .ms{font-size:18px;color:var(--on-surface-variant)}
+.fchip .k{color:var(--on-surface-variant);font-weight:400}
+.fchip:hover{background:var(--surface-container-low)}
+.fchip.on{border-color:transparent;background:var(--secondary-container);color:var(--on-secondary-container)}
+.fchip.on .k,.fchip.on .ms{color:var(--on-secondary-container)}
+.fchip:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}
+.fx{display:inline-grid;place-items:center;width:20px;height:20px;margin-right:-4px;border-radius:50%;}
+.fx:hover{background:rgb(from var(--on-secondary-container) r g b / .12)}
+.fback{position:fixed;inset:0;z-index:30}
+.fmenu{position:absolute;left:0;top:calc(100% + 6px);z-index:31;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:6px;border-radius:var(--corner-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3)}
+.fmenu button{display:flex;align-items:center;justify-content:space-between;gap:12px;height:36px;padding:0 12px;border:0;border-radius:var(--corner-small);background:none;color:var(--on-surface);font:400 13px/18px var(--font-plain);cursor:pointer;text-align:left;white-space:nowrap}
+.fmenu button:hover{background:var(--surface-container-low)}
+.fmenu button.on{background:var(--primary-container);color:var(--on-primary-container);font-weight:500}
+.fmenu .ms{font-size:18px}
+.fmore{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 12px;padding:12px;border-radius:var(--corner-large);background:var(--surface-container-low)}
+.fmore .m-field{min-width:0}
+.fmore .m-field .box{background:var(--surface-container-lowest)}
+.fmore .m-field select{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit;appearance:none;-webkit-appearance:none}
+.ftabs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid var(--surface-container-high)}
+.ftabs button{position:relative;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;background:none;font:500 13px/20px var(--font-plain);color:var(--on-surface-variant);cursor:pointer}
+.ftabs button.on{color:var(--primary)}
+.ftabs button.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--primary)}
+.ftabs .n{display:inline-grid;place-items:center;min-width:20px;height:18px;padding:0 6px;border-radius:9999px;background:var(--surface-container-high);font:600 11px/16px var(--font-plain);color:var(--on-surface-variant)}
+.ftabs button.on .n{background:var(--primary-container);color:var(--on-primary-container)}
+.hd-table .m-status{white-space:nowrap}
+.m-status.error{background:color-mix(in srgb, var(--error-container) 40%, var(--surface-container-low));color:var(--error);font-weight:600}
+.m-status.neutral{background:var(--surface-container-high);color:var(--on-surface-variant);font-weight:600}
+.m-status.info{background:color-mix(in srgb, var(--primary-container) 45%, var(--surface-container-low));color:var(--primary);font-weight:600}
+.dd{position:relative;min-width:0}
+.dd .box{cursor:pointer;justify-content:space-between}
+.dd .box .v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.dd .box.open{box-shadow:inset 0 0 0 2px var(--primary)}
+.dd .fmenu{right:0;min-width:0;max-height:260px;overflow-y:auto}
+.empty-row{padding:24px;text-align:center;font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+
+.nv-table td{white-space:nowrap}
+.nv-table .stt{width:48px;color:var(--on-surface-variant);font-variant-numeric:tabular-nums}
+.nv-table .plate{font-weight:600;color:var(--on-surface);font-variant-numeric:tabular-nums}
+.nv-table .c{text-align:center}
+.nv-table .act{width:56px;text-align:center}
+.nv-table .muted{color:var(--on-surface-variant)}
+.icon-btn{display:inline-grid;place-items:center;width:32px;height:32px;border:0;border-radius:50%;background:none;color:var(--on-surface-variant);cursor:pointer}
+.icon-btn:hover{background:var(--surface-container-high);color:var(--primary)}
+.icon-btn:focus-visible{outline:3px solid var(--secondary);outline-offset:1px}
+.icon-btn .ms{font-size:20px}
+.scrim{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:24px;background:rgb(from var(--scrim) r g b / .32)}
+.dlg{width:100%;max-width:560px;box-sizing:border-box;padding:24px;border-radius:var(--corner-extra-large);background:var(--surface-container-lowest);box-shadow:var(--elevation-3);display:flex;flex-direction:column;gap:20px;font-family:var(--font-plain);color:var(--on-surface)}
+.dlg h2{margin:0;font:600 22px/28px var(--font-plain)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dlg .m-field{min-width:0}
+.dlg .m-field .box input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;color:inherit}
+.dlg .m-field .box.ro{background:var(--surface-container-low);color:var(--on-surface-variant)}
+.dlg .m-field.err .box{box-shadow:inset 0 0 0 2px var(--error)}
+.dlg .m-field .sup{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.dlg .m-field.err .sup{color:var(--error)}
+.toast-wrap{position:fixed;left:0;right:0;bottom:24px;z-index:41;display:flex;justify-content:center;pointer-events:none}
+.toast{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:var(--corner-small);background:var(--inverse-surface);color:var(--inverse-on-surface);font:500 13px/18px var(--font-plain);box-shadow:var(--elevation-3)}
+.toast .ms{font-size:18px}
+.m-pager .pg{cursor:pointer}
+
+.nv-table .acc{font-variant-numeric:tabular-nums;color:var(--on-surface)}
+.nv-table .act{width:88px}
+.nv-table .name{font-weight:600;color:var(--on-surface)}
+.icon-btn.del:hover{background:color-mix(in srgb, var(--error-container) 50%, transparent);color:var(--error)}
+
+</style>
+</helmet>
+<div class="theme-light shell" style="background: var(--surface-container-low); font-family: var(--font-plain);">
+<dc-import name="AppNav" active="Danh sách nhân viên" hint-size="72px,100%"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 12px 16px 16px; display: flex; flex-direction: column; gap: 12px;">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+  <h1 class="page-title">Danh sách nhân viên</h1>
+  <button class="m-btn filled" onClick="{{openAdd}}"><span class="ms" aria-hidden="true">person_add</span>Thêm nhân viên</button>
+</header>
+
+<section class="card" aria-labelledby="t-list" style="display: flex; flex-direction: column; gap: 12px;">
+  <h2 id="t-list" style="position: absolute; left: -9999px;">Danh sách nhân viên</h2>
+  <div class="fbar" role="search" aria-label="Lọc nhân viên">
+    <label class="fsearch"><span class="ms" aria-hidden="true">search</span><input type="search" placeholder="Tên, SĐT hoặc tên tài khoản" aria-label="Tìm nhân viên" value="{{q}}" onInput="{{onQ}}"></label>
+    <div class="fwrap">
+      <button class="fchip {{f.role.cls}}" aria-haspopup="listbox" aria-expanded="{{f.role.open}}" onClick="{{f.role.toggle}}"><span class="k">Nhóm quyền</span><sc-if value="{{f.role.on}}" hint-placeholder-val="{{false}}">: {{f.role.value}}<span class="fx" role="button" aria-label="Bỏ lọc Nhóm quyền" onClick="{{f.role.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.role.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.role.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Nhóm quyền">
+          <sc-for list="{{f.role.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <div class="fwrap">
+      <button class="fchip {{f.st.cls}}" aria-haspopup="listbox" aria-expanded="{{f.st.open}}" onClick="{{f.st.toggle}}"><span class="k">Trạng thái</span><sc-if value="{{f.st.on}}" hint-placeholder-val="{{false}}">: {{f.st.value}}<span class="fx" role="button" aria-label="Bỏ lọc Trạng thái" onClick="{{f.st.clear}}"><span class="ms" aria-hidden="true">close</span></span></sc-if><sc-if value="{{f.st.off}}" hint-placeholder-val="{{true}}"><span class="ms" aria-hidden="true">expand_more</span></sc-if></button>
+      <sc-if value="{{f.st.open}}" hint-placeholder-val="{{false}}">
+        <div class="fback" onClick="{{closeMenus}}"></div>
+        <div class="fmenu" role="listbox" aria-label="Trạng thái">
+          <sc-for list="{{f.st.opts}}" as="o" hint-placeholder-count="3"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for>
+        </div>
+      </sc-if>
+    </div>
+    <sc-if value="{{anyActive}}" hint-placeholder-val="{{false}}"><button class="m-btn text" onClick="{{clearAll}}" style="height: 32px;">Xoá lọc</button></sc-if>
+  </div>
+
+  <div class="scroll-x">
+    <table class="m-table nv-table">
+      <thead><tr>
+        <th class="stt">STT</th><th>Tên nhân viên</th><th>SĐT</th><th>Tên tài khoản</th><th>Nhóm quyền</th><th>Trạng thái</th><th class="act">Tác vụ</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+          <tr>
+            <td class="stt">{{r.stt}}</td>
+            <td class="name">{{r.name}}</td>
+            <td class="muted">{{r.phone}}</td>
+            <td class="acc">{{r.acc}}</td>
+            <td>{{r.role}}<sc-if value="{{r.hasRoute}}" hint-placeholder-val="{{false}}"><span class="sub">Tuyến {{r.route}}</span></sc-if></td>
+            <td><span class="m-status {{r.stCls}}">{{r.status}}</span></td>
+            <td class="act"><button class="icon-btn" aria-label="Sửa {{r.name}}" title="Sửa" onClick="{{r.edit}}"><span class="ms" aria-hidden="true">edit</span></button><button class="icon-btn del" aria-label="Xoá {{r.name}}" title="Xoá" onClick="{{r.del}}"><span class="ms" aria-hidden="true">delete</span></button></td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </div>
+  <sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><div class="empty-row">Không có nhân viên nào khớp bộ lọc.</div></sc-if>
+  <div class="m-pager">
+    <div class="left"><span>Hiển thị {{from}}–{{to}} trên {{total}} nhân viên</span><button class="size">10 / trang<span class="ms" aria-hidden="true" style="font-size: 18px;">expand_more</span></button></div>
+    <div class="btns">
+      <button class="pg" disabled="{{prevDis}}" aria-label="Trang trước" onClick="{{prev}}"><span class="ms" aria-hidden="true">chevron_left</span></button>
+      <sc-for list="{{pages}}" as="p" hint-placeholder-count="2"><button class="pg {{p.cls}}" aria-current="{{p.cur}}" onClick="{{p.go}}">{{p.n}}</button></sc-for>
+      <button class="pg" disabled="{{nextDis}}" aria-label="Trang sau" onClick="{{next}}"><span class="ms" aria-hidden="true">chevron_right</span></button>
+    </div>
+  </div>
+</section>
+
+<sc-if value="{{e.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="dialog" aria-modal="true" aria-labelledby="nv-t">
+      <div style="display: flex; align-items: flex-start; gap: 12px;">
+        <h2 id="nv-t" style="flex: 1;">{{e.title}}</h2>
+        <button class="m-row-del" aria-label="Đóng" onClick="{{e.close}}"><span class="ms" aria-hidden="true">close</span></button>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 16px;">
+        <div class="m-field {{e.err.name}}"><label for="nv-ten">Tên nhân viên</label><div class="box"><input id="nv-ten" placeholder="Nhập họ tên" value="{{e.name}}" onInput="{{e.on.name}}"></div><sc-if value="{{e.msgOn.name}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.name}}</span></sc-if></div>
+        <div class="g2">
+          <div class="m-field {{e.err.phone}}"><label for="nv-sdt">Số điện thoại</label><div class="box"><input id="nv-sdt" placeholder="VD: 0912 345 678" value="{{e.phone}}" onInput="{{e.on.phone}}"></div><sc-if value="{{e.msgOn.phone}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.phone}}</span></sc-if></div><div class="m-field {{e.err.acc}}"><label for="nv-tk">Tên tài khoản</label><div class="box"><input id="nv-tk" placeholder="VD: huongttm" value="{{e.acc}}" onInput="{{e.on.acc}}"></div><sc-if value="{{e.msgOn.acc}}" hint-placeholder-val="{{false}}"><span class="sup">{{e.msg.acc}}</span></sc-if></div>
+        </div>
+        <div class="g2">
+          <div class="m-field dd"><label id="l-role">Nhóm quyền</label><button type="button" class="box {{e.role.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.role.open}}" aria-labelledby="l-role" onClick="{{e.role.toggle}}"><span class="v">{{e.role.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.role.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-role"><sc-for list="{{e.role.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div>
+          <sc-if value="{{e.isDriver}}" hint-placeholder-val="{{false}}"><div class="m-field dd {{e.routeErr}}"><label id="l-route">Tuyến</label><button type="button" class="box {{e.route.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.route.open}}" aria-labelledby="l-route" onClick="{{e.route.toggle}}"><span class="v">{{e.route.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.route.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-route"><sc-for list="{{e.route.opts}}" as="o" hint-placeholder-count="6"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if><sc-if value="{{e.routeMsgOn}}" hint-placeholder-val="{{false}}"><span class="sup">Lái xe phải thuộc một tuyến</span></sc-if></div></sc-if>
+          <sc-if value="{{e.notDriver}}" hint-placeholder-val="{{true}}"><div class="m-field dd"><label id="l-status">Trạng thái</label><button type="button" class="box {{e.status.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.status.open}}" aria-labelledby="l-status" onClick="{{e.status.toggle}}"><span class="v">{{e.status.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.status.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-status"><sc-for list="{{e.status.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div></sc-if>
+        </div>
+        <sc-if value="{{e.isDriver}}" hint-placeholder-val="{{false}}"><div class="g2"><div class="m-field dd"><label id="l-status">Trạng thái</label><button type="button" class="box {{e.status.boxCls}}" aria-haspopup="listbox" aria-expanded="{{e.status.open}}" aria-labelledby="l-status" onClick="{{e.status.toggle}}"><span class="v">{{e.status.text}}</span><span class="ms" aria-hidden="true">expand_more</span></button><sc-if value="{{e.status.open}}" hint-placeholder-val="{{false}}"><div class="fback" onClick="{{closeMenus}}"></div><div class="fmenu" role="listbox" aria-labelledby="l-status"><sc-for list="{{e.status.opts}}" as="o" hint-placeholder-count="4"><button role="option" class="{{o.cls}}" aria-selected="{{o.sel}}" onClick="{{o.pick}}">{{o.label}}<sc-if value="{{o.on}}" hint-placeholder-val="{{false}}"><span class="ms" aria-hidden="true">check</span></sc-if></button></sc-for></div></sc-if></div></div></sc-if>
+      </div>
+      <sc-if value="{{e.isNew}}" hint-placeholder-val="{{false}}"><div style="display: flex; gap: 8px; padding: 10px 12px; border-radius: var(--corner-medium); background: var(--surface-container-low); font: 400 13px/18px var(--font-plain); color: var(--on-surface-variant);"><span class="ms" aria-hidden="true" style="font-size: 18px;">key</span><span>Không cần đặt mật khẩu. Nhân viên tự đặt mật khẩu ở lần đăng nhập đầu tiên bằng tên tài khoản này.</span></div></sc-if>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px;">
+        <button class="m-btn ghost" onClick="{{e.close}}">Huỷ</button>
+        <button class="m-btn filled" onClick="{{e.save}}"><span class="ms" aria-hidden="true">check</span>Lưu</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{x.show}}" hint-placeholder-val="{{false}}">
+  <div class="scrim">
+    <section class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="nv-x" style="max-width: 420px;">
+      <h2 id="nv-x">Xoá nhân viên {{x.name}}?</h2>
+      <p style="margin: 0; color: var(--on-surface-variant); font: 400 14px/20px var(--font-plain);">Tài khoản <b style="color: var(--on-surface);">{{x.acc}}</b> sẽ không đăng nhập được nữa. Không thể hoàn tác thao tác này.</p>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="m-btn ghost" onClick="{{x.no}}">Không xoá</button>
+        <button class="m-btn danger" onClick="{{x.yes}}"><span class="ms" aria-hidden="true">delete</span>Xoá nhân viên</button>
+      </div>
+    </section>
+  </div>
+</sc-if>
+
+<sc-if value="{{toastOn}}" hint-placeholder-val="{{false}}">
+  <div class="toast-wrap" role="status"><div class="toast"><span class="ms" aria-hidden="true">check_circle</span>{{toast}}</div></div>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1366,"height":768}}'>
+
+const ROLES = ['Quản trị hệ thống', 'Điều hành', 'Tổng đài', 'Kế toán', 'Lái xe', 'Lái xe TC'];
+const STATUS = ['Đang hoạt động', 'Tạm khoá'];
+const ROUTES = ['Nam Định', 'Thái Bình', 'Ninh Bình', 'Việt Trì', 'Phú Thọ', 'Yên Bái'];
+const ST_CLS = { 'Đang hoạt động': 'success', 'Tạm khoá': 'neutral' };
+const INIT = [
+  ['Nguyễn Văn Quản', '0912 000 111', 'admin', 'Quản trị hệ thống', 'Đang hoạt động'],
+  ['Trần Thị Mai Hương', '0965 112 358', 'huongttm', 'Tổng đài', 'Đang hoạt động'],
+  ['Nguyễn Thị Lan', '0983 664 205', 'lannt', 'Tổng đài', 'Đang hoạt động'],
+  ['Lê Thu Trang', '0904 771 930', 'tranglt', 'Tổng đài', 'Tạm khoá'],
+  ['Phạm Minh Tuấn', '0355 248 617', 'tuanpm', 'Điều hành', 'Đang hoạt động'],
+  ['Đỗ Văn Khánh', '0977 902 344', 'khanhdv', 'Điều hành', 'Đang hoạt động'],
+  ['Vũ Thị Hạnh', '0389 315 772', 'hanhvt', 'Kế toán', 'Đang hoạt động'],
+  ['Phạm Thanh Bình', '0912 345 381', 'binhpt', 'Lái xe', 'Đang hoạt động', 'Nam Định'],
+  ['Phạm Văn Vũ', '0983 220 120', 'vupv', 'Lái xe', 'Đang hoạt động', 'Nam Định'],
+  ['Trần Đình Thắng', '0904 118 552', 'thangtd', 'Lái xe', 'Đang hoạt động', 'Thái Bình'],
+  ['Nguyễn Văn Hùng', '0355 762 908', 'hungnv', 'Lái xe', 'Tạm khoá', 'Ninh Bình'],
+  ['Lê Minh Quân', '0912 664 102', 'quanlm', 'Lái xe TC', 'Đang hoạt động', ''],
+  ['Trần Văn Tiến', '0983 551 247', 'tientv', 'Lái xe TC', 'Đang hoạt động', ''],
+  ['Hoàng Thị Ngọc', '0936 480 219', 'ngocht', 'Kế toán', 'Đang hoạt động']
+].map(([name, phone, acc, role, status, route], i) => ({ id: i + 1, name, phone, acc, role, status, route: route || '' }));
+const PER = 10;
+
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    this.state = { list: INIT, q: '', role: '', st: '', menu: null, page: 1, edit: null, del: null, toast: '' };
+  }
+  componentWillUnmount() { clearTimeout(this.tt); }
+  renderVals() {
+    const st = this.state;
+    const digits = x => String(x || '').replace(/\D/g, '');
+    const q = st.q.trim().toLowerCase(), qd = digits(st.q);
+    const filtered = st.list.filter(v => {
+      if (st.role && v.role !== st.role) return false;
+      if (st.st && v.status !== st.st) return false;
+      if (q) {
+        const hay = (v.name + ' ' + v.acc).toLowerCase();
+        if (hay.indexOf(q) < 0 && !(qd.length >= 3 && digits(v.phone).indexOf(qd) >= 0)) return false;
+      }
+      return true;
+    });
+    const total = filtered.length, nPages = Math.max(1, Math.ceil(total / PER));
+    const pg = Math.min(st.page, nPages), start = (pg - 1) * PER;
+    const mk = (key, list) => {
+      const v = st[key];
+      return { on: !!v, off: !v, value: v, cls: v ? 'on' : '', open: st.menu === key,
+        toggle: () => this.setState({ menu: this.state.menu === key ? null : key }),
+        clear: e => { if (e && e.stopPropagation) e.stopPropagation(); this.setState({ [key]: '', menu: null, page: 1 }); },
+        opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => this.setState({ [key]: o === v ? '' : o, menu: null, page: 1 }) })) };
+    };
+    const flash = msg => { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2400); };
+    const open = v => this.setState({ menu: null, edit: v ? Object.assign({ tried: false }, v) : { id: 0, name: '', phone: '', acc: '', role: 'Tổng đài', status: 'Đang hoạt động', route: '', tried: false } });
+    const rows = filtered.slice(start, start + PER).map((v, i) => ({
+      stt: start + i + 1, name: v.name, phone: v.phone, acc: v.acc, role: v.role, route: v.route, hasRoute: v.role === 'Lái xe' && !!v.route,
+      status: v.status, stCls: ST_CLS[v.status],
+      edit: () => open(v), del: () => this.setState({ del: v, menu: null })
+    }));
+
+    const ed = st.edit;
+    let e = { show: false, err: {}, msgOn: {}, msg: {}, on: {} };
+    if (ed) {
+      const set = o => this.setState({ edit: Object.assign({}, this.state.edit, o) });
+      const acc = ed.acc.trim().toLowerCase(), ph = digits(ed.phone);
+      const msg = {
+        name: ed.name.trim() ? '' : 'Nhập tên nhân viên',
+        phone: !ph ? 'Nhập số điện thoại' : (ph.length < 10 || ph.length > 11) ? 'Số điện thoại chưa đúng' : '',
+        acc: !acc ? 'Nhập tên tài khoản' : /\s/.test(acc) ? 'Tên tài khoản không có dấu cách' : st.list.some(v => v.id !== ed.id && v.acc === acc) ? 'Tên tài khoản đã tồn tại' : ''
+      };
+      const isDriver = ed.role === 'Lái xe', routeBad = isDriver && !ed.route;
+      const bad = routeBad || Object.keys(msg).some(k => msg[k]);
+      const ddm = (key, list) => {
+        const v = ed[key], openM = st.menu === 'e-' + key;
+        return { text: v, open: openM, boxCls: openM ? 'open' : '',
+          toggle: () => this.setState({ menu: this.state.menu === 'e-' + key ? null : 'e-' + key }),
+          opts: list.map(o => ({ label: o, on: o === v, cls: o === v ? 'on' : '', sel: o === v ? 'true' : 'false', pick: () => { set({ [key]: o }); this.setState({ menu: null }); } })) };
+      };
+      const keys = ['name', 'phone', 'acc'];
+      e = {
+        show: true, isNew: !ed.id, title: ed.id ? 'Sửa nhân viên' : 'Thêm nhân viên',
+        name: ed.name, phone: ed.phone, acc: ed.acc,
+        on: Object.fromEntries(keys.map(k => [k, ev => set({ [k]: ev.target.value })])),
+        err: Object.fromEntries(keys.map(k => [k, ed.tried && msg[k] ? 'err' : ''])),
+        msgOn: Object.fromEntries(keys.map(k => [k, !!(ed.tried && msg[k])])),
+        msg,
+        role: ddm('role', ROLES), status: ddm('status', STATUS),
+        isDriver, notDriver: !isDriver, routeErr: ed.tried && routeBad ? 'err' : '', routeMsgOn: !!(ed.tried && routeBad),
+        route: (() => { const r = ddm('route', ROUTES); if (!ed.route) r.text = 'Chọn tuyến'; return r; })(),
+        close: () => this.setState({ edit: null, menu: null }),
+        save: () => {
+          if (bad) { set({ tried: true }); return; }
+          const item = { id: ed.id || Math.max(0, ...st.list.map(v => v.id)) + 1, name: ed.name.trim(), phone: ed.phone.trim(), acc, role: ed.role, status: ed.status, route: isDriver ? ed.route : '' };
+          const list = ed.id ? st.list.map(v => v.id === ed.id ? item : v) : st.list.concat([item]);
+          this.setState({ list, edit: null, menu: null });
+          flash(ed.id ? 'Đã lưu nhân viên ' + item.name : 'Đã thêm nhân viên ' + item.name);
+        }
+      };
+    }
+    const dv = st.del;
+    const x = dv ? {
+      show: true, name: dv.name, acc: dv.acc,
+      no: () => this.setState({ del: null }),
+      yes: () => { this.setState({ list: st.list.filter(v => v.id !== dv.id), del: null }); flash('Đã xoá nhân viên ' + dv.name); }
+    } : { show: false };
+    return {
+      q: st.q, onQ: ev => this.setState({ q: ev.target.value, page: 1 }),
+      f: { role: mk('role', ROLES), st: mk('st', STATUS) },
+      closeMenus: () => this.setState({ menu: null }),
+      anyActive: !!(st.q || st.role || st.st),
+      clearAll: () => this.setState({ q: '', role: '', st: '', menu: null, page: 1 }),
+      rows, empty: total === 0, total, from: total ? start + 1 : 0, to: Math.min(start + PER, total),
+      pages: Array.from({ length: nPages }, (_, i) => ({ n: i + 1, cls: i + 1 === pg ? 'on' : '', cur: i + 1 === pg ? 'page' : 'false', go: () => this.setState({ page: i + 1 }) })),
+      prevDis: pg <= 1, nextDis: pg >= nPages,
+      prev: () => this.setState({ page: Math.max(1, pg - 1) }), next: () => this.setState({ page: Math.min(nPages, pg + 1) }),
+      openAdd: () => open(null),
+      e, x, toastOn: !!st.toast, toast: st.toast
+    };
+  }
+}
+
+</script>
+</body>
+</html>

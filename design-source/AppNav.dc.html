@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Menu chính</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/cpn-m3/components/bundle.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="nav.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..24,300..400,0..1,0&amp;display=block">
+<style>body{margin:0}</style>
+</helmet>
+<nav class="side rail theme-light" aria-label="Điều hướng chính" style="height: 100%; min-height: 100%; font-family: Inter, 'Noto Sans', system-ui, sans-serif; color: var(--on-surface);">
+  <a class="brand" href="Main.dc.html" aria-label="X.E Việt Nam, về Bảng điều chuyến"><img src="logo-xe.png" alt="X.E Việt Nam"></a>
+  <a class="create-btn" href="DatHopDong.dc.html" aria-label="Đặt hợp đồng"><span class="ms" aria-hidden="true">add</span><span class="side-text">Đặt hợp đồng</span></a>
+  <sc-if value="{{hasOpen}}" hint-placeholder-val="{{false}}"><div class="menu-back nav-back" onClick="{{closeAll}}"></div></sc-if>
+  <sc-for list="{{nav}}" as="g" hint-placeholder-count="5">
+    <div class="nav-group" onMouseEnter="{{g.enter}}" onMouseLeave="{{leave}}" onFocus="{{g.open}}" onBlur="{{g.blur}}" onKeyDown="{{g.key}}">
+      <sc-if value="{{g.isLink}}" hint-placeholder-val="{{false}}"><a class="{{g.cls}}" href="{{g.href}}" aria-label="{{g.cap}}" aria-expanded="{{g.isOpen}}" aria-current="{{g.current}}" title="{{g.cap}}" style="text-decoration: none;"><span class="nav-pill" aria-hidden="true"><span class="{{g.iconCls}}">{{g.icon}}</span></span><span class="nav-short">{{g.short}}</span></a></sc-if>
+      <sc-if value="{{g.isMenu}}" hint-placeholder-val="{{true}}"><button class="{{g.cls}}" aria-haspopup="true" aria-expanded="{{g.isOpen}}" aria-label="{{g.cap}}" onClick="{{g.open}}"><span class="nav-pill" aria-hidden="true"><span class="{{g.iconCls}}">{{g.icon}}</span></span><span class="nav-short">{{g.short}}</span></button></sc-if>
+      <sc-if value="{{g.isOpen}}" hint-placeholder-val="{{false}}">
+        <div class="nav-fly">
+          <div class="nav-fly-title">{{g.cap}}</div>
+          <sc-for list="{{g.items}}" as="l" hint-placeholder-count="5">
+            <a class="{{l.cls}}" href="{{l.href}}" aria-current="{{l.current}}"><span class="{{l.iconCls}}" aria-hidden="true">{{l.icon}}</span><span>{{l.label}}</span></a>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-for>
+  <div class="nav-acct" onKeyDown="{{acctKey}}">
+    <button class="{{acctCls}}" aria-haspopup="menu" aria-expanded="{{acctOpen}}" aria-label="Tài khoản admin, Tổng đài" onClick="{{acctToggle}}"><span class="acct-av" aria-hidden="true">AD</span><span class="nav-short">admin</span></button>
+    <sc-if value="{{acctOpen}}" hint-placeholder-val="{{false}}">
+      <div class="nav-fly acct-fly" role="menu" aria-label="Tài khoản">
+        <div class="acct-head"><span class="acct-av" aria-hidden="true">AD</span><span style="min-width: 0;"><span style="display: block; font-weight: 600;">admin</span><span style="display: block; font-size: 12px; line-height: 16px; color: var(--on-surface-variant);">Tổng đài</span></span></div>
+        <div class="acct-sep" role="separator"></div>
+        <a role="menuitem" class="acct-item" href="#"><span class="ms" aria-hidden="true">logout</span>Đăng xuất</a>
+      </div>
+    </sc-if>
+  </div>
+</nav>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":"text","default":"Bảng điều chuyến"},"$preview":{"width":320,"height":900}}'>
+const NAV = [
+  ['Quản lý vận hành', 'Vận hành', 'directions_bus', [['table_view','Bảng điều chuyến','Main.dc.html'],['send','Lệnh điều xe','LenhDieuXe.dc.html']]],
+  ['Hợp đồng', 'Hợp đồng', 'confirmation_number', [['add_card','Đặt hợp đồng','DatHopDong.dc.html'],['receipt_long','Hợp đồng đã đặt','HopDongDaDat.dc.html']]],
+  ['Xe TC', 'Xe TC', 'local_taxi', [['local_taxi','Xe trung chuyển','XeTC.dc.html'],['route','Danh sách chuyến trung chuyển','DanhSachChuyenTC.dc.html'],['transfer_within_a_station','Danh sách khách đã trung chuyển','DanhSachKhachTC.dc.html']], 'XeTC.dc.html'],
+  ['Báo cáo', 'Báo cáo', 'description', [['monitoring','Báo cáo tổng hợp','BaoCaoTongHop.dc.html'],['person','Báo cáo lượt chạy lái xe'],['directions_car','Báo cáo lượt chạy xe'],['article','Báo cáo lượt chạy và lượt rỗng xe'],['show_chart','Thống kê doanh thu, lượng HĐ'],['leaderboard','Thống kê doanh thu theo tuyến'],['event_note','Thống kê doanh thu theo lịch trình']]],
+  ['Quản lý phương tiện', 'Phương tiện', 'airport_shuttle', [], 'PhuongTien.dc.html'],
+  ['Nhân viên', 'Nhân viên', 'group', [['badge','Danh sách nhân viên','NhanVien.dc.html'],['admin_panel_settings','Nhóm quyền','NhomQuyen.dc.html'],['devices','Phiên đăng nhập & thiết bị','PhienDangNhap.dc.html']], 'NhanVien.dc.html'],
+  ['Khách hàng', 'Khách hàng', 'support_agent', [['reviews','Đánh giá khách hàng','DanhGiaKhachHang.dc.html'],['currency_exchange','Hợp đồng huỷ hoàn tiền','HopDongHuyHoanTien.dc.html']], 'DanhGiaKhachHang.dc.html'],
+  ['Thiết lập hệ thống', 'Thiết lập', 'settings', [['edit_calendar','Thiết lập bảng điều chuyến','ThietLapBangDieuChuyen.dc.html'],['alt_route','Thiết lập tuyến & lộ trình','ThietLapTuyen.dc.html'],['schedule','Thiết lập giờ vàng','ThietLapGioVang.dc.html'],['pin_drop','Thiết lập điểm đón trả','ThietLapDiem.dc.html']]],
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { open: null }; this.timer = null; }
+  componentDidMount() {
+    this.onDown = (e) => { if (this.state.open === 'acct' && !(e.target.closest && e.target.closest('.nav-acct'))) this.setState({ open: null }); };
+    document.addEventListener('mousedown', this.onDown);
+  }
+  componentWillUnmount() { clearTimeout(this.timer); document.removeEventListener('mousedown', this.onDown); }
+  renderVals() {
+    const active = this.props.active ?? 'Bảng điều chuyến', open = this.state.open;
+    const cancel = () => { clearTimeout(this.timer); this.timer = null; };
+    const closeSoon = () => { cancel(); this.timer = setTimeout(() => this.setState({ open: null }), 180); };
+    const closeAll = () => { cancel(); this.setState({ open: null }); };
+    return {
+      hasOpen: open !== null, closeAll,
+      acctOpen: open === 'acct', acctCls: 'nav-head' + (open === 'acct' ? ' open' : ''),
+      acctToggle: () => { cancel(); this.setState({ open: open === 'acct' ? null : 'acct' }); },
+      acctKey: (e) => { if (e.key === 'Escape') closeAll(); },
+      leave: () => { if (window.innerWidth > 760) closeSoon(); },
+      nav: NAV.map(([cap, short, icon, items, href], i) => {
+        const has = cap === active || items.some((x) => x[1] === active), isOpen = items.length > 0 && open === i;
+        return {
+          cap, short, icon, isOpen, isLink: !!href, isMenu: !href, href: href || '#', current: href && has ? 'page' : 'false',
+          cls: 'nav-head' + (has ? ' on' : '') + (isOpen ? ' open' : ''),
+          iconCls: 'ms' + (has ? ' fill' : ''),
+          enter: () => { if (!items.length) { if (this.state.open !== null) closeAll(); return; } if (window.innerWidth > 760) { cancel(); if (this.state.open !== i) this.setState({ open: i }); } },
+          open: () => { if (!items.length) return; cancel(); if (this.state.open !== i) this.setState({ open: i }); },
+          blur: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeSoon(); },
+          key: (e) => { if (e.key === 'Escape') closeAll(); },
+          items: items.map(([ic, label, href]) => ({
+            icon: ic, label, href: href || '#', current: label === active ? 'page' : 'false',
+            cls: 'nav-item' + (label === active ? ' on' : ''),
+            iconCls: 'ms' + (label === active ? ' fill' : ''),
+          })),
+        };
+      }),
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+/* CPN – Material 3 tokens, theme sáng */
+:root{
+--primary:#274ea1;--on-primary:#ffffff;--primary-container:#dae2ff;--on-primary-container:#174295;--inverse-primary:#b2c5ff;
+--secondary:#585e71;--on-secondary:#ffffff;--secondary-container:#dce2f9;--on-secondary-container:#404659;
+--tertiary:#9a4600;--on-tertiary:#ffffff;--tertiary-container:#fa7603;--on-tertiary-container:#321200;
+--error:#ba1a1a;--on-error:#ffffff;--error-container:#ffdad6;--on-error-container:#93000a;
+--success:#376934;--on-success:#ffffff;--success-container:#b8f1ad;--on-success-container:#1e511e;
+--warning:#755b00;--on-warning:#ffffff;--warning-container:#ffdf92;--on-warning-container:#594400;
+--surface:#faf8ff;--on-surface:#1a1b21;--surface-variant:#e1e2ec;--on-surface-variant:#45464f;
+--surface-dim:#dad9e0;--surface-bright:#faf8ff;--surface-container-lowest:#ffffff;--surface-container-low:#f4f3fa;
+--surface-container:#eeedf4;--surface-container-high:#e8e7ef;--surface-container-highest:#e2e2e9;
+--inverse-surface:#2f3036;--inverse-on-surface:#f1f0f7;--outline:#757780;--outline-variant:#c5c6d0;--scrim:#000000;
+--font-plain:Inter,'Noto Sans',system-ui,sans-serif;
+--space-4:4px;--space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;--space-32:32px;
+--corner-extra-small:4px;--corner-small:8px;--corner-medium:12px;--corner-large:16px;--corner-extra-large:28px;--corner-full:9999px;
+--elevation-1:0 1px 2px rgba(0,0,0,.3),0 1px 3px 1px rgba(0,0,0,.15);
+--elevation-3:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);
+}
+body{margin:0;padding:0 !important;background:var(--surface-container-low) !important}
+.ms{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:20px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga';-webkit-font-smoothing:antialiased;flex:none}
+.ms.fill{font-variation-settings:'FILL' 1}
+.m-btn .ms{font-size:18px;margin-left:-8px}
+.m-btn.icon{width:40px;padding:0;background:var(--surface-container-low);color:var(--on-surface-variant)}
+.m-btn.icon .ms{margin:0;font-size:20px}
+.m-btn.ghost{background:var(--surface-container-low);color:var(--on-surface)}
+.page-title{margin:0;font:600 20px/28px var(--font-plain);color:var(--on-surface);white-space:nowrap}
+.crumb{font:400 13px/20px var(--font-plain);color:var(--on-surface-variant)}
+.card{background:var(--surface-container-lowest);border-radius:var(--corner-large);padding:var(--space-16)}
+.card-title{margin:0;font:600 15px/20px var(--font-plain);color:var(--on-surface)}
+.lbl{font:400 13px/18px var(--font-plain);color:var(--on-surface-variant)}
+.num{font:600 28px/36px var(--font-plain);font-variant-numeric:tabular-nums}
+.unit{font:400 12px/16px var(--font-plain);color:var(--on-surface-variant)}
+.m-hero{border-radius:var(--corner-full)}
+.m-hero a,.m-hero button.pill{border:0;cursor:pointer;font:500 13px/20px var(--font-plain)}
+.m-hero button.pill{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:var(--corner-full);background:var(--surface-container-lowest);color:var(--on-surface);white-space:nowrap}
+.m-hero button.pill.on{background:var(--primary);color:var(--on-primary)}
+.m-hero .ms{font-size:18px}
+.m-hero .sep{width:1px;height:24px;background:var(--outline-variant);margin:0 4px}
+.m-table td,.m-table th{white-space:nowrap}
+.m-field .box .ms{font-size:20px;color:var(--on-surface-variant)}
+.scroll-x{overflow-x:auto}
+
+/* Mật độ cho màn 1366×768 */
+.m-btn{height:36px;padding:0 16px;font-size:13px}
+.m-btn.icon{width:36px}
+.m-field{gap:4px}
+.m-field label{font-size:13px;line-height:18px}
+.m-field .box{height:36px;font-size:13px}
+.m-hero{padding:0;gap:6px}
+.m-hero a,.m-hero .search,.m-hero button.pill{height:36px;padding:0 14px}
+.m-table th{padding:8px 10px}
+.m-table td{padding:8px 10px}
+.m-pager .size,.m-pager .pg{height:28px}
+.m-pager .pg{width:28px}
+.m-status{height:22px}
+.m-subtabs button{height:36px}
+
+/* Nhãn trạng thái dịu hơn */
+.m-status.success{background:color-mix(in srgb, var(--success-container) 40%, var(--surface-container-low));color:var(--success);font-weight:600}
+.m-status.warning{background:color-mix(in srgb, var(--warning-container) 40%, var(--surface-container-low));color:var(--warning);font-weight:600}
+
+/* Nền trang sẫm hơn để thẻ trắng nổi lên (áp dụng mọi màn) */
+.theme-light.shell{background:var(--surface-container) !important}
