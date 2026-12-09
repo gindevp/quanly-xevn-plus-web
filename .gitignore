@@ -1,3 +1,6 @@
 node_modules
 dist
 .DS_Store
+
+# Local mkcert private key — never commit
+certs/dev-key.pem
