@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { login } from '../api/authApi.js';
-import { clearAuthSession, getAuthUser, isAuthenticated } from '../api/authStorage.js';
+import { isAuthenticated } from '../api/authStorage.js';
 
 /** Minimal auth shell only — does not redesign app screens. */
 export default function AuthGate({ children }) {
@@ -9,7 +9,6 @@ export default function AuthGate({ children }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const user = getAuthUser();
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -24,11 +23,6 @@ export default function AuthGate({ children }) {
     } finally {
       setBusy(false);
     }
-  }
-
-  function onLogout() {
-    clearAuthSession();
-    setAuthed(false);
   }
 
   if (!authed) {
@@ -67,20 +61,7 @@ export default function AuthGate({ children }) {
     );
   }
 
-  return (
-    <>
-      <div style={bar}>
-        <span>
-          {user?.username || 'user'}
-          {user?.staffId ? ` · ${user.staffId}` : ''}
-        </span>
-        <button type="button" style={logoutBtn} onClick={onLogout}>
-          Đăng xuất
-        </button>
-      </div>
-      {children}
-    </>
-  );
+  return children;
 }
 
 const wrap = {
@@ -120,22 +101,3 @@ const btn = {
   cursor: 'pointer',
 };
 const err = { color: '#b91c1c', fontSize: 13 };
-const bar = {
-  display: 'flex',
-  justifyContent: 'space-between',
-  alignItems: 'center',
-  gap: 12,
-  padding: '8px 16px',
-  background: '#0f2744',
-  color: '#e2e8f0',
-  fontSize: 13,
-  fontFamily: '"Be Vietnam Pro", "Segoe UI", sans-serif',
-};
-const logoutBtn = {
-  border: '1px solid #64748b',
-  background: 'transparent',
-  color: '#e2e8f0',
-  borderRadius: 6,
-  padding: '4px 10px',
-  cursor: 'pointer',
-};
