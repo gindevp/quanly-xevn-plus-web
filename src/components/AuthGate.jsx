@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { login } from '../api/authApi.js';
+import React, { useEffect, useState } from 'react';
+import { AUTH_CHANGED_EVENT, login } from '../api/authApi.js';
 import { isAuthenticated } from '../api/authStorage.js';
 import './AuthGate.css';
 
@@ -148,6 +148,16 @@ export default function AuthGate({ children }) {
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    const sync = () => setAuthed(isAuthenticated());
+    window.addEventListener(AUTH_CHANGED_EVENT, sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener(AUTH_CHANGED_EVENT, sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
 
   async function onSubmit(e) {
     e.preventDefault();

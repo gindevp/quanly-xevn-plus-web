@@ -1,6 +1,8 @@
 // Menu chính — chuyển từ AppNav.dc.html (Claude Design)
 // Logic màn giữ nguyên trong class Component (renderVals trả về dữ liệu cho template bên dưới).
 import React from 'react';
+import { logout } from '../api/authApi.js';
+import { getAuthUser } from '../api/authStorage.js';
 import { DCLogic, useDC, $L, $B, $T, $A, $R, $css, $noop } from '../dc/runtime.js';
 import styles from './AppNav.css?raw';
 
@@ -57,6 +59,14 @@ const DEFAULTS = {"active": "Bảng điều chuyến"};
 
 export default function AppNav(props) {
   const v = useDC(Component, { ...DEFAULTS, ...props });
+  const user = getAuthUser();
+  const displayName = user?.username || 'admin';
+  const initials = (displayName.slice(0, 2) || 'AD').toUpperCase();
+  function onLogout(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    logout();
+  }
   return (
     <>
       <style>{styles}</style>
@@ -153,12 +163,12 @@ export default function AppNav(props) {
         {" "}
         <div className="nav-acct" onKeyDown={v.acctKey}>
           {" "}
-          <button className={$A(v.acctCls)} aria-haspopup="menu" aria-expanded={v.acctOpen} aria-label="Tài khoản admin, Tổng đài" onClick={v.acctToggle}>
+          <button className={$A(v.acctCls)} aria-haspopup="menu" aria-expanded={v.acctOpen} aria-label={`Tài khoản ${displayName}`} onClick={v.acctToggle}>
             <span className="acct-av" aria-hidden="true">
-              AD
+              {initials}
             </span>
             <span className="nav-short">
-              admin
+              {displayName}
             </span>
           </button>
           {" "}
@@ -169,11 +179,11 @@ export default function AppNav(props) {
                 {" "}
                 <div className="acct-head">
                   <span className="acct-av" aria-hidden="true">
-                    AD
+                    {initials}
                   </span>
                   <span style={$css("min-width: 0;")}>
                     <span style={$css("display: block; font-weight: 600;")}>
-                      admin
+                      {displayName}
                     </span>
                     <span style={$css("display: block; font-size: 12px; line-height: 16px; color: var(--on-surface-variant);")}>
                       Tổng đài
@@ -183,12 +193,12 @@ export default function AppNav(props) {
                 {" "}
                 <div className="acct-sep" role="separator"></div>
                 {" "}
-                <a role="menuitem" className="acct-item" href="#">
+                <button type="button" role="menuitem" className="acct-item" onClick={onLogout} style={$css("width: 100%; border: 0; background: none; cursor: pointer; text-align: left;")}>
                   <span className="ms" aria-hidden="true">
                     logout
                   </span>
                   Đăng xuất
-                </a>
+                </button>
                 {" "}
               </div>
               {" "}

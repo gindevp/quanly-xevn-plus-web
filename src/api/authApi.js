@@ -1,5 +1,19 @@
 import { clearAuthSession, getRefreshToken, saveAuthSession } from './authStorage.js';
 
+export const AUTH_CHANGED_EVENT = 'xevn:auth-changed';
+
+function notifyAuthChanged() {
+  window.dispatchEvent(new Event(AUTH_CHANGED_EVENT));
+}
+
+/** Clear tokens and return to login shell. */
+export function logout() {
+  clearAuthSession();
+  notifyAuthChanged();
+  const base = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+  window.location.replace(base);
+}
+
 function pickTokens(data) {
   if (!data || typeof data !== 'object') return {};
   const accessToken = data.accessToken || data.token || data.id_token || '';
@@ -50,6 +64,7 @@ export async function reToken() {
   const body = await res.json().catch(() => ({}));
   if (!res.ok) {
     clearAuthSession();
+    notifyAuthChanged();
     const err = new Error(body.message || `Re-token failed (${res.status})`);
     err.status = res.status;
     err.body = body;
@@ -58,6 +73,7 @@ export async function reToken() {
   const { accessToken, refreshToken: nextRefresh, data } = pickTokens(body.data || body);
   if (!accessToken || !nextRefresh) {
     clearAuthSession();
+    notifyAuthChanged();
     throw new Error('Re-token response missing tokens');
   }
   saveAuthSession({
