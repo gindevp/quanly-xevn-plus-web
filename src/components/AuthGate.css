@@ -6,11 +6,23 @@
   --xe-muted: #6b7280;
   --xe-line: #d1d5db;
   --xe-panel: #eef1f5;
+  --login-pad-top: env(safe-area-inset-top, 0px);
+  --login-pad-right: env(safe-area-inset-right, 0px);
+  --login-pad-bottom: env(safe-area-inset-bottom, 0px);
+  --login-pad-left: env(safe-area-inset-left, 0px);
   min-height: 100vh;
+  min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(320px, 1.05fr) minmax(360px, 1fr);
+  grid-template-columns: minmax(300px, 1.05fr) minmax(340px, 1fr);
   font-family: Inter, "Be Vietnam Pro", "Segoe UI", sans-serif;
   color: var(--xe-ink);
+  box-sizing: border-box;
+}
+
+.login-page *,
+.login-page *::before,
+.login-page *::after {
+  box-sizing: border-box;
 }
 
 .login-brand {
@@ -18,11 +30,13 @@
   overflow: hidden;
   background: linear-gradient(165deg, #1a4a93 0%, #1b4f9c 42%, #163f7c 100%);
   color: #fff;
-  padding: 40px 48px 28px;
+  padding: calc(40px + var(--login-pad-top)) calc(48px + var(--login-pad-right)) calc(28px + var(--login-pad-bottom))
+    calc(48px + var(--login-pad-left));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .login-brand::after {
@@ -55,6 +69,7 @@
 .login-logo img {
   height: 40px;
   width: auto;
+  max-width: min(240px, 70vw);
   display: block;
   object-fit: contain;
   object-position: left center;
@@ -63,7 +78,7 @@
 .login-headline {
   margin: 64px 0 0;
   max-width: 16ch;
-  font-size: clamp(32px, 3.6vw, 44px);
+  font-size: clamp(28px, 3.6vw, 44px);
   line-height: 1.15;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -125,8 +140,10 @@
   background: var(--xe-panel);
   display: grid;
   place-items: center;
-  padding: 32px 24px;
+  padding: 32px calc(24px + var(--login-pad-right)) calc(32px + var(--login-pad-bottom))
+    calc(24px + var(--login-pad-left));
   min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .login-card {
@@ -139,7 +156,7 @@
 
 .login-card h1 {
   margin: 0;
-  font-size: 30px;
+  font-size: clamp(24px, 5vw, 30px);
   font-weight: 700;
   letter-spacing: -0.02em;
 }
@@ -207,7 +224,8 @@
   outline: 0;
   background: transparent;
   font: inherit;
-  font-size: 15px;
+  /* 16px avoids iOS Safari zoom-on-focus */
+  font-size: 16px;
   line-height: 1.2;
   color: var(--xe-ink);
   min-width: 0;
@@ -223,14 +241,16 @@
   flex: none;
   border: 0;
   background: transparent;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
+  margin-right: -6px;
   padding: 0;
   cursor: pointer;
   color: #9ca3af;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .login-eye:hover {
@@ -251,7 +271,7 @@
   min-height: 48px;
   background: var(--xe-blue);
   color: #fff;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
@@ -260,6 +280,7 @@
   justify-content: center;
   gap: 8px;
   transition: background 0.15s ease, opacity 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .login-submit:hover:not(:disabled) {
@@ -277,32 +298,179 @@
   padding-top: 1px;
 }
 
-@media (max-width: 900px) {
+/* Tablet */
+@media (max-width: 1024px) and (min-width: 761px) {
   .login-page {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(280px, 0.95fr) minmax(340px, 1.05fr);
   }
 
   .login-brand {
-    min-height: auto;
-    padding: 28px 24px 32px;
+    padding: calc(32px + var(--login-pad-top)) 32px calc(24px + var(--login-pad-bottom)) 32px;
   }
 
   .login-headline {
-    margin-top: 28px;
+    margin-top: 40px;
+    max-width: 18ch;
+  }
+
+  .login-card {
+    padding: 32px 28px;
+  }
+}
+
+/* Phone / webapp narrow */
+@media (max-width: 760px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    min-height: 100dvh;
+  }
+
+  .login-brand {
+    min-height: 0;
+    padding: calc(20px + var(--login-pad-top)) 20px 24px;
+    gap: 0;
+  }
+
+  .login-brand::after {
+    width: min(280px, 70%);
+    right: -12%;
+    bottom: -18%;
+    opacity: 0.08;
+    transform: scale(1.1);
+  }
+
+  .login-logo img {
+    height: 34px;
+    max-width: min(200px, 62vw);
+  }
+
+  .login-headline {
+    margin-top: 18px;
     max-width: none;
-    font-size: 28px;
+    font-size: clamp(22px, 6.2vw, 28px);
+  }
+
+  .login-sub {
+    margin-top: 10px;
+    font-size: 13px;
+    max-width: none;
   }
 
   .login-features {
-    margin-top: 24px;
+    margin-top: 18px;
+    gap: 12px;
+  }
+
+  .login-features li {
+    gap: 12px;
+    font-size: 13px;
+  }
+
+  .login-feature-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 9px;
+  }
+
+  .login-feature-icon svg {
+    width: 18px;
+    height: 18px;
   }
 
   .login-brand-foot {
-    margin-top: 28px;
+    display: none;
   }
 
   .login-panel {
-    min-height: auto;
-    padding: 24px 16px 40px;
+    min-height: 0;
+    align-items: start;
+    padding: 0 16px calc(24px + var(--login-pad-bottom));
+    margin-top: -18px;
+  }
+
+  .login-card {
+    width: 100%;
+    border-radius: 16px;
+    padding: 24px 18px 20px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .login-form {
+    margin-top: 22px;
+    gap: 16px;
+  }
+
+  .login-input,
+  .login-input input,
+  .login-submit {
+    min-height: 48px;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 380px) {
+  .login-features {
+    display: none;
+  }
+
+  .login-brand {
+    padding-bottom: 28px;
+  }
+
+  .login-panel {
+    margin-top: -14px;
+  }
+}
+
+/* Short landscape phones / webapp landscape */
+@media (max-height: 520px) and (orientation: landscape) {
+  .login-page {
+    grid-template-columns: minmax(220px, 0.9fr) minmax(280px, 1.1fr);
+    grid-template-rows: 1fr;
+  }
+
+  .login-brand {
+    min-height: 100dvh;
+    padding: 16px 20px;
+  }
+
+  .login-headline {
+    margin-top: 12px;
+    font-size: 22px;
+    max-width: 18ch;
+  }
+
+  .login-sub {
+    margin-top: 8px;
+    font-size: 12px;
+  }
+
+  .login-features,
+  .login-brand-foot {
+    display: none;
+  }
+
+  .login-panel {
+    min-height: 100dvh;
+    padding: 12px 16px;
+    align-items: center;
+    margin-top: 0;
+  }
+
+  .login-card {
+    padding: 18px 16px;
+  }
+
+  .login-form {
+    margin-top: 14px;
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-input,
+  .login-submit {
+    transition: none;
   }
 }

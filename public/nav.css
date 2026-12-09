@@ -51,14 +51,16 @@
 }
 @media (max-width:760px){
 .shell .sc-host:has(.side){flex:1 1 100%;width:100%;min-width:0}
-.side{flex:1 1 100%;width:100%;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 16px}
+.side{flex:1 1 100%;width:100%;flex-direction:row;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:calc(8px + env(safe-area-inset-top,0px)) 16px 8px;position:sticky;top:0;z-index:20}
 .side .create-btn{width:44px;height:44px;margin:0 4px;padding:0;border-radius:14px}
 .nav-group{position:static;width:56px}
-.nav-fly{position:fixed;left:16px;right:16px;top:72px;width:auto;max-height:calc(100vh - 88px)}
+.nav-fly{position:fixed;left:16px;right:16px;top:calc(72px + env(safe-area-inset-top,0px));width:auto;max-height:calc(100dvh - 88px - env(safe-area-inset-top,0px));z-index:30}
 .nav-group:has(.nav-fly)::after{display:none}
 .nav-back{display:block}
 .nav-acct{width:56px;margin-top:0;margin-left:auto;padding-top:0}
-.nav-fly.acct-fly{top:72px;bottom:auto;left:auto;right:16px;width:288px}
+.nav-fly.acct-fly{top:calc(72px + env(safe-area-inset-top,0px));bottom:auto;left:auto;right:16px;width:min(288px,calc(100vw - 32px))}
+.shell{min-height:100dvh}
+.shell > *:not(.sc-host){min-width:0;max-width:100%}
 }
 /* Rail nền xanh thương hiệu */
 .side{background:var(--primary)}
