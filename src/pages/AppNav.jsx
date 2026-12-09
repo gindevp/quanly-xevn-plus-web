@@ -136,10 +136,9 @@ export default function AppNav(props) {
           </span>
         </a>
         {" "}
-        {$B(v.hasOpen) && (
-          <>
-            <div className="menu-back nav-back" onClick={v.closeAll}></div>
-          </>
+        {/* Desktop backdrop stays in nav; mobile backdrop is portaled below */}
+        {!mobile && $B(v.hasOpen) && (
+          <div className="menu-back nav-back" onClick={v.closeAll}></div>
         )}
         {" "}
         <div className="nav-scroll" ref={scrollRef} onScroll={onNavScroll}>
@@ -248,9 +247,15 @@ export default function AppNav(props) {
         {" "}
       </nav>
       {" "}
-      {/* Mobile: portal fly to body so scroll/overflow cannot trap taps */}
-      {mobile && openFly
-        ? createPortal(<NavFly g={openFly} onClose={v.closeAll} />, document.body)
+      {/* Mobile: portal backdrop + fly to body so overflow cannot trap taps / paint */}
+      {mobile && v.hasOpen
+        ? createPortal(
+            <>
+              <div className="menu-back nav-back" onClick={v.closeAll} />
+              {openFly ? <NavFly g={openFly} onClose={v.closeAll} /> : null}
+            </>,
+            document.body,
+          )
         : null}
       {" "}
     </>
