@@ -32,10 +32,11 @@
   bottom: -6%;
   width: min(520px, 78%);
   aspect-ratio: 1;
-  background: url("/logo-xe-mark.png") center / contain no-repeat;
-  opacity: 0.12;
-  filter: brightness(10);
+  background: url("/logo-xe-ngang.png") right center / contain no-repeat;
+  opacity: 0.1;
   pointer-events: none;
+  transform: scale(1.35);
+  transform-origin: right bottom;
 }
 
 .login-brand-top,
@@ -48,20 +49,13 @@
 .login-logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
 }
 
 .login-logo img {
-  height: 36px;
+  height: 44px;
   width: auto;
   display: block;
-  filter: brightness(0) invert(1);
-}
-
-.login-logo span {
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  object-fit: contain;
 }
 
 .login-headline {

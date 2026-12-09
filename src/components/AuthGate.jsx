@@ -38,8 +38,7 @@ export default function AuthGate({ children }) {
         <aside className="login-brand" aria-label="Giới thiệu hệ thống">
           <div className="login-brand-top">
             <div className="login-logo">
-              <img src="logo-xe.png" alt="" />
-              <span>X.E VIETNAM</span>
+              <img src="logo-xe-ngang.png" alt="X.E Vietnam" />
             </div>
           </div>
 
